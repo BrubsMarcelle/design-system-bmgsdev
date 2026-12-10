@@ -1,0 +1,123 @@
+@use 'mixins' as ds;
+
+:host {
+  display: inline-block;
+  font-family: var(--font-sans);
+}
+
+.ds-datepicker-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ds-datepicker__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.ds-datepicker {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  width: 320px;
+  max-width: 100%;
+}
+
+.ds-datepicker--disabled {
+  opacity: 0.55;
+}
+
+.ds-datepicker__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.ds-datepicker__nav-btn {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ds-ink);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--ds-ghost-hover);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.ds-datepicker__month {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+
+.ds-datepicker__grid {
+  @include ds.tabular-nums;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.ds-datepicker__dow {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ds-ink-muted);
+  padding: var(--space-1) 0;
+}
+
+.ds-datepicker__day {
+  @include ds.focus-ring;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ds-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover:not(:disabled):not(.ds-datepicker__day--selected) {
+    background: var(--ds-ghost-hover);
+  }
+
+  &:disabled {
+    color: var(--ds-disabled-ink);
+    cursor: not-allowed;
+  }
+}
+
+.ds-datepicker__day--muted {
+  color: var(--ds-ink-muted);
+  opacity: 0.45;
+}
+
+.ds-datepicker__day--today {
+  border-color: var(--ds-primary);
+  font-weight: 700;
+}
+
+.ds-datepicker__day--in-range {
+  background: var(--ds-surface-alt);
+  border-radius: 0;
+}
+
+.ds-datepicker__day--selected {
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+  font-weight: 700;
+}

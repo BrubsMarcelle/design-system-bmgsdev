@@ -1,0 +1,52 @@
+<div class="ds-color-picker-wrap">
+  @if (label(); as labelText) {
+    <span class="ds-color-picker__label">{{ labelText }}</span>
+  }
+
+  <div class="ds-color-picker" [class.ds-color-picker--disabled]="isDisabled()">
+    <div class="ds-swatch-grid">
+      @for (hex of swatches(); track hex) {
+        <button
+          type="button"
+          class="ds-swatch-btn"
+          [class.ds-swatch-btn--active]="isSwatchActive(hex)"
+          [style.background-color]="hex"
+          [disabled]="isDisabled()"
+          [attr.aria-label]="'Cor ' + hex"
+          [attr.aria-pressed]="isSwatchActive(hex)"
+          (click)="selectSwatch(hex)"
+        ></button>
+      }
+    </div>
+
+    <div
+      #hueBarEl
+      class="ds-hue-bar"
+      role="slider"
+      [attr.tabindex]="isDisabled() ? -1 : 0"
+      aria-label="Selecionar matiz"
+      [attr.aria-valuemin]="0"
+      [attr.aria-valuemax]="360"
+      [attr.aria-valuenow]="huePercent() * 3.6"
+      (pointerdown)="onHuePointerDown($event)"
+      (keydown)="onHueKeydown($event)"
+    >
+      <span class="ds-hue-bar__thumb" [style.left.%]="huePercent()"></span>
+    </div>
+
+    @if (showHexInput()) {
+      <div class="ds-input-wrap">
+        <span class="ds-color-preview" [style.background-color]="value()" aria-hidden="true"></span>
+        <input
+          type="text"
+          class="ds-input"
+          [value]="value()"
+          [disabled]="isDisabled()"
+          maxlength="7"
+          aria-label="Código hexadecimal da cor"
+          (input)="onHexInput($event)"
+        />
+      </div>
+    }
+  </div>
+</div>

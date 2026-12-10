@@ -1,0 +1,57 @@
+@if (selectable()) {
+  <span
+    [class]="tagClass()"
+    role="button"
+    [attr.tabindex]="disabled() ? -1 : 0"
+    [attr.aria-pressed]="selected()"
+    [attr.aria-disabled]="disabled()"
+    (click)="toggleSelect()"
+    (keydown)="onKeydown($event)"
+  >
+    @if (icon(); as iconName) {
+      <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ iconName }}</span>
+    }
+    <span class="ds-tag__label">
+      @if (label()) {
+        {{ label() }}
+      } @else {
+        <ng-content />
+      }
+    </span>
+    @if (removable()) {
+      <button
+        type="button"
+        class="ds-tag__remove"
+        [disabled]="disabled()"
+        [attr.aria-label]="removeAriaLabel()"
+        (click)="onRemove($event)"
+      >
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">close</span>
+      </button>
+    }
+  </span>
+} @else {
+  <span [class]="tagClass()" [attr.aria-disabled]="disabled() ? 'true' : null">
+    @if (icon(); as iconName) {
+      <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ iconName }}</span>
+    }
+    <span class="ds-tag__label">
+      @if (label()) {
+        {{ label() }}
+      } @else {
+        <ng-content />
+      }
+    </span>
+    @if (removable()) {
+      <button
+        type="button"
+        class="ds-tag__remove"
+        [disabled]="disabled()"
+        [attr.aria-label]="removeAriaLabel()"
+        (click)="onRemove($event)"
+      >
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">close</span>
+      </button>
+    }
+  </span>
+}

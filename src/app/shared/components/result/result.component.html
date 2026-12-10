@@ -1,0 +1,16 @@
+<div
+  class="ds-result"
+  [class]="'ds-result ds-result--' + status()"
+  [attr.role]="status() === 'error' ? 'alert' : 'status'"
+>
+  <span class="material-symbols-outlined ds-icon--xl ds-result__icon" aria-hidden="true">
+    {{ resolvedIcon() }}
+  </span>
+  <h3 class="ds-result__title">{{ title() }}</h3>
+  @if (description(); as desc) {
+    <p class="ds-result__desc">{{ desc }}</p>
+  }
+  <div class="ds-result__actions">
+    <ng-content />
+  </div>
+</div>

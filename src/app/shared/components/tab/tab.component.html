@@ -1,0 +1,29 @@
+<div class="ds-tabs" role="tablist" [attr.aria-label]="ariaLabel()">
+  @for (item of items(); track item.id; let i = $index) {
+    <button
+      #tabBtn
+      type="button"
+      role="tab"
+      class="ds-tab"
+      [id]="'ds-tab-' + item.id"
+      [class.ds-tab--active]="item.id === resolvedActiveId()"
+      [disabled]="item.disabled"
+      [attr.aria-selected]="item.id === resolvedActiveId()"
+      [attr.tabindex]="item.id === resolvedActiveId() ? 0 : -1"
+      (click)="selectTab(item)"
+      (keydown)="onKeydown($event, i)"
+    >
+      @if (item.icon; as iconName) {
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ iconName }}</span>
+      }
+      <span>{{ item.label }}</span>
+      @if (item.badge !== undefined) {
+        <span class="ds-tab__badge">{{ item.badge }}</span>
+      }
+    </button>
+  }
+</div>
+
+<div class="ds-tab-panel" role="tabpanel" [attr.aria-labelledby]="'ds-tab-' + resolvedActiveId()">
+  <ng-content />
+</div>

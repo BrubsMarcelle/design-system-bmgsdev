@@ -1,0 +1,53 @@
+<div
+  class="ds-radio-group"
+  role="radiogroup"
+  [attr.aria-label]="label()"
+  [attr.aria-required]="required() ? 'true' : null"
+  [attr.aria-invalid]="errorText() ? 'true' : null"
+>
+  @if (label(); as groupLabel) {
+    <span class="ds-radio-group__label">
+      {{ groupLabel }}
+      @if (required()) {
+        <span class="ds-required" aria-hidden="true">*</span>
+      }
+    </span>
+  }
+
+  <div
+    class="ds-radio-group__list"
+    [class.ds-radio-group__list--vertical]="orientation() === 'vertical'"
+  >
+    @for (opt of options(); track opt.value) {
+      @let optionDisabled = isDisabled() || !!opt.disabled;
+      @let selected = value() === opt.value;
+      <label class="ds-check-row" [class.is-disabled]="optionDisabled">
+        <input
+          class="ds-radio-native"
+          type="radio"
+          [name]="groupName()"
+          [value]="opt.value"
+          [checked]="selected"
+          [disabled]="optionDisabled"
+          (change)="selectOption(opt)"
+          (blur)="onBlur()"
+        />
+        <span
+          class="ds-radio-circle"
+          [class.ds-radio-circle--selected]="selected"
+          aria-hidden="true"
+        ></span>
+        <span class="ds-check-text">
+          <span class="ds-check-label">{{ opt.label }}</span>
+          @if (opt.caption; as captionText) {
+            <span class="ds-check-caption">{{ captionText }}</span>
+          }
+        </span>
+      </label>
+    }
+  </div>
+
+  @if (errorText(); as err) {
+    <span class="ds-helper ds-helper--error" role="alert">{{ err }}</span>
+  }
+</div>

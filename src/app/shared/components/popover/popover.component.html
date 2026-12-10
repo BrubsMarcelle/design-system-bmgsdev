@@ -1,0 +1,30 @@
+<div class="ds-popover-host">
+  <span class="ds-popover-trigger" (click)="toggle()">
+    <ng-content select="[dsPopoverTrigger]" />
+  </span>
+
+  @if (open()) {
+    <div
+      class="ds-popover"
+      [class]="'ds-popover ds-popover--' + placement()"
+      role="dialog"
+      [attr.aria-label]="title() || 'Painel contextual'"
+    >
+      <span class="ds-popover__arrow" aria-hidden="true"></span>
+
+      @if (title(); as titleText) {
+        <div class="ds-popover__title">{{ titleText }}</div>
+      }
+
+      @if (content(); as contentText) {
+        <div class="ds-popover__body">{{ contentText }}</div>
+      } @else {
+        <div class="ds-popover__body"><ng-content /></div>
+      }
+
+      <div class="ds-popover__actions">
+        <ng-content select="[dsPopoverActions]" />
+      </div>
+    </div>
+  }
+</div>

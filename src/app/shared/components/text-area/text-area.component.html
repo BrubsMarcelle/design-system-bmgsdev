@@ -1,0 +1,49 @@
+<div class="ds-field">
+  @if (label(); as labelText) {
+    <label class="ds-label" [attr.for]="textareaId()">
+      <span>{{ labelText }}</span>
+      @if (required()) {
+        <span class="ds-required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <textarea
+    class="ds-textarea"
+    [class.ds-textarea--error]="hasError()"
+    [style.resize]="resize()"
+    [id]="textareaId()"
+    [rows]="rows()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [disabled]="isDisabled()"
+    [readonly]="readonly()"
+    [required]="required()"
+    [attr.aria-invalid]="hasError() ? 'true' : null"
+    [attr.aria-describedby]="errorText() || helperText() ? messageId() : null"
+    (input)="onNativeInput($event)"
+    (blur)="onBlur()"
+  ></textarea>
+
+  @if (errorText() || helperText() || showCount()) {
+    <div class="ds-textarea__footer">
+      @if (errorText(); as err) {
+        <span [id]="messageId()" class="ds-helper ds-helper--error" role="alert">{{ err }}</span>
+      } @else if (isOverLimit()) {
+        <span [id]="messageId()" class="ds-helper ds-helper--error" role="alert">
+          Limite de {{ maxLength() }} caracteres excedido
+        </span>
+      } @else if (helperText(); as hint) {
+        <span [id]="messageId()" class="ds-helper">{{ hint }}</span>
+      } @else {
+        <span></span>
+      }
+
+      @if (showCount()) {
+        <span class="ds-helper ds-textarea__count" [class.ds-helper--error]="isOverLimit()">
+          {{ counterLabel() }}
+        </span>
+      }
+    </div>
+  }
+</div>

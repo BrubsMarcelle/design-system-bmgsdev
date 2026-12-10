@@ -1,0 +1,68 @@
+<div class="ds-field">
+  @if (label(); as labelText) {
+    <label class="ds-label" [attr.for]="inputId()">
+      <span>{{ labelText }}</span>
+      @if (required()) {
+        <span class="ds-required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div
+    class="ds-input-wrap"
+    [class.ds-input-wrap--focus]="isFocused()"
+    [class.ds-input-wrap--error]="hasError()"
+    [class.ds-input-wrap--disabled]="isDisabled()"
+  >
+    @if (iconLeft(); as leftIcon) {
+      <span class="material-symbols-outlined ds-icon--sm ds-input__icon" aria-hidden="true">
+        {{ leftIcon }}
+      </span>
+    }
+
+    <input
+      class="ds-input"
+      [id]="inputId()"
+      [type]="type()"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      [disabled]="isDisabled()"
+      [readonly]="readonly()"
+      [required]="required()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.maxlength]="maxLength()"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="errorText() || helperText() ? messageId() : null"
+      (input)="onNativeInput($event)"
+      (focus)="onFocus($event)"
+      (blur)="onBlur($event)"
+    />
+
+    @if (showClear()) {
+      <button
+        type="button"
+        class="ds-input__clear"
+        aria-label="Limpar campo"
+        (click)="clearValue()"
+      >
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">close</span>
+      </button>
+    }
+
+    @if (hasError()) {
+      <span class="material-symbols-outlined ds-icon--sm ds-input__error-icon" aria-hidden="true">
+        error
+      </span>
+    } @else if (iconRight(); as rightIcon) {
+      <span class="material-symbols-outlined ds-icon--sm ds-input__icon" aria-hidden="true">
+        {{ rightIcon }}
+      </span>
+    }
+  </div>
+
+  @if (errorText(); as err) {
+    <span [id]="messageId()" class="ds-helper ds-helper--error" role="alert">{{ err }}</span>
+  } @else if (helperText(); as hint) {
+    <span [id]="messageId()" class="ds-helper">{{ hint }}</span>
+  }
+</div>

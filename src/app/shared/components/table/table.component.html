@@ -1,0 +1,81 @@
+<div class="ds-table-wrap">
+  <table class="ds-table" [class.ds-table--striped]="striped()">
+    @if (caption(); as captionText) {
+      <caption class="sr-only">{{ captionText }}</caption>
+    }
+
+    <thead>
+      <tr>
+        @if (selectable()) {
+          <th class="ds-table__check-col">
+            <ds-checkbox
+              [value]="allSelected()"
+              [indeterminate]="someSelected()"
+              (valueChange)="toggleAll($event)"
+            >
+              <span class="sr-only">Selecionar todas as linhas</span>
+            </ds-checkbox>
+          </th>
+        }
+
+        @for (col of columns(); track col.key) {
+          <th
+            [style.width]="col.width ?? null"
+            [class]="'ds-table__align-' + (col.align ?? 'left')"
+            [attr.aria-sort]="ariaSort(col)"
+          >
+            @if (col.sortable) {
+              <button
+                type="button"
+                class="ds-table__sort-btn"
+                (click)="toggleSort(col)"
+              >
+                <span>{{ col.label }}</span>
+                <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">
+                  {{ sortIcon(col) }}
+                </span>
+              </button>
+            } @else {
+              <span>{{ col.label }}</span>
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (row of sortedRows(); track row.id) {
+        <tr
+          [class.ds-table__row--selected]="isRowSelected(row.id)"
+          (click)="rowClick.emit(row)"
+        >
+          @if (selectable()) {
+            <td class="ds-table__check-col" (click)="$event.stopPropagation()">
+              <ds-checkbox
+                [value]="isRowSelected(row.id)"
+                (valueChange)="toggleRow(row.id, $event)"
+              >
+                <span class="sr-only">Selecionar linha {{ row.id }}</span>
+              </ds-checkbox>
+            </td>
+          }
+
+          @for (col of columns(); track col.key) {
+            <td
+              [class]="'ds-table__align-' + (col.align ?? 'left')"
+              [class.ds-table__mono]="col.monospace"
+            >
+              {{ cellText(row, col.key) }}
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="ds-table__empty">
+            {{ emptyText() }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

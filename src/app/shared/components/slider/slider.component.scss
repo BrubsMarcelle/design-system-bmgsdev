@@ -1,0 +1,86 @@
+@use 'mixins' as ds;
+
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.ds-slider {
+  @include ds.tabular-nums;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.ds-slider--disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ds-slider__header,
+.ds-slider__bounds {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ds-ink-muted);
+}
+
+.ds-slider__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.ds-slider__current {
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+
+.ds-slider-track {
+  position: relative;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--ds-surface-alt);
+  border: 1px solid var(--ds-border);
+  margin: var(--space-4) 10px;
+  cursor: pointer;
+}
+
+.ds-slider-fill {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  border-radius: var(--radius-full);
+  background: var(--ds-primary);
+}
+
+.ds-slider-thumb {
+  @include ds.focus-ring;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: var(--ds-surface-elevated);
+  border: 3px solid var(--ds-primary);
+  box-shadow: var(--ds-shadow-thumb);
+  cursor: grab;
+  touch-action: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    @include ds.touch-target;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}

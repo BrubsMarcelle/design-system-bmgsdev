@@ -1,0 +1,90 @@
+@use 'mixins' as ds;
+
+:host {
+  display: contents;
+  font-family: var(--font-sans);
+}
+
+.ds-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--ds-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.ds-modal {
+  background: var(--ds-surface-elevated);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--ds-shadow-float);
+  width: 100%;
+  max-height: calc(100dvh - var(--space-8));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  outline: none;
+}
+
+.ds-modal--sm { max-width: 380px; }
+.ds-modal--md { max-width: 520px; }
+.ds-modal--lg { max-width: 720px; }
+
+.ds-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 14px var(--space-4);
+  border-bottom: 1px solid var(--ds-divider);
+}
+
+.ds-modal__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+
+.ds-modal__close {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  border: none;
+  background: transparent;
+  color: var(--ds-ink-muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: -6px -6px -6px 0;
+
+  &:hover {
+    background: var(--ds-ghost-hover);
+    color: var(--ds-ink);
+  }
+}
+
+.ds-modal__body {
+  padding: var(--space-4);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ds-ink-secondary);
+  overflow-y: auto;
+}
+
+.ds-modal__footer {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--ds-divider);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+
+  &:empty {
+    display: none;
+  }
+}

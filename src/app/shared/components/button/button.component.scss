@@ -1,0 +1,119 @@
+@use 'mixins' as ds;
+
+:host {
+  display: inline-flex;
+  font-family: var(--font-sans);
+}
+
+:host(.ds-button-host--full) {
+  display: flex;
+  width: 100%;
+}
+
+.ds-btn {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
+
+  @include ds.reduced-motion {
+    transition: none;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    background: var(--ds-disabled-bg);
+    color: var(--ds-disabled-ink);
+    border-color: var(--ds-disabled-border);
+    cursor: not-allowed;
+  }
+}
+
+.ds-btn--sm {
+  padding: 0 var(--space-3);
+  font-size: 13px;
+}
+
+.ds-btn--lg {
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  font-size: 15px;
+}
+
+.ds-btn--icon-only {
+  min-width: var(--touch-min);
+  padding: 0;
+}
+
+.ds-btn--full {
+  width: 100%;
+}
+
+.ds-btn--primary {
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--ds-primary-hover);
+  }
+}
+
+.ds-btn--secondary {
+  background: var(--ds-secondary);
+  color: var(--ds-on-secondary);
+
+  &:hover:not(:disabled) {
+    background: var(--ds-secondary-hover);
+  }
+}
+
+.ds-btn--outline {
+  background: transparent;
+  color: var(--ds-ink);
+  border-color: var(--ds-border-strong);
+
+  &:hover:not(:disabled) {
+    background: var(--ds-ghost-hover);
+    border-color: var(--ds-primary);
+  }
+}
+
+.ds-btn--ghost {
+  background: transparent;
+  color: var(--ds-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--ds-ghost-hover);
+  }
+}
+
+.ds-btn--danger {
+  background: var(--ds-danger);
+  color: var(--ds-on-danger);
+
+  &:hover:not(:disabled) {
+    background: var(--ds-danger-hover);
+  }
+}
+
+.ds-btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}

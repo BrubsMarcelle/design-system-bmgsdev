@@ -1,0 +1,94 @@
+@use 'mixins' as ds;
+
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.ds-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--radius-md);
+  background: var(--ds-surface);
+}
+
+.ds-table {
+  @include ds.tabular-nums;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 8px var(--space-3);
+    border-bottom: 1px solid var(--ds-divider);
+    vertical-align: middle;
+  }
+
+  th {
+    background: var(--ds-surface-alt);
+    font-weight: 700;
+    color: var(--ds-ink);
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.ds-table--striped tbody tr:nth-child(even) {
+  background: var(--ds-table-stripe);
+}
+
+.ds-table__row--selected {
+  background: var(--ds-surface-subtle);
+}
+
+.ds-table__check-col {
+  width: 48px;
+}
+
+.ds-table__align-left {
+  text-align: left;
+}
+
+.ds-table__align-center {
+  text-align: center;
+}
+
+.ds-table__align-right {
+  text-align: right;
+}
+
+.ds-table__mono {
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.ds-table__sort-btn {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-1);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ds-primary);
+  }
+}
+
+.ds-table__empty {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--ds-ink-muted);
+}

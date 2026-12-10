@@ -1,0 +1,58 @@
+<nav class="ds-breadcrumb" [attr.aria-label]="ariaLabel()">
+  <ol class="ds-breadcrumb__list">
+    @for (token of tokens(); track $index) {
+      <li class="ds-breadcrumb__entry">
+        @if (token.kind === 'ellipsis') {
+          <button
+            type="button"
+            class="ds-breadcrumb__item ds-breadcrumb__ellipsis"
+            aria-label="Mostrar caminho completo"
+            (click)="expandAll()"
+          >
+            …
+          </button>
+        } @else if (token.isLast) {
+          <span class="ds-breadcrumb__item ds-breadcrumb__item--active" aria-current="page">
+            @if (token.item.icon; as iconName) {
+              <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ iconName }}</span>
+            }
+            <span>{{ token.item.label }}</span>
+          </span>
+        } @else if (token.item.href) {
+          <a
+            class="ds-breadcrumb__item"
+            [class.ds-breadcrumb__item--disabled]="token.item.disabled"
+            [href]="token.item.disabled ? null : token.item.href"
+            [attr.aria-disabled]="token.item.disabled ? 'true' : null"
+            (click)="onSelect(token.item, $event)"
+          >
+            @if (token.item.icon; as iconName) {
+              <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ iconName }}</span>
+            }
+            <span>{{ token.item.label }}</span>
+          </a>
+        } @else {
+          <button
+            type="button"
+            class="ds-breadcrumb__item"
+            [disabled]="token.item.disabled"
+            (click)="onSelect(token.item, $event)"
+          >
+            @if (token.item.icon; as iconName) {
+              <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ iconName }}</span>
+            }
+            <span>{{ token.item.label }}</span>
+          </button>
+        }
+
+        @if (!$last) {
+          @if (separator() === 'chevron') {
+            <span class="material-symbols-outlined ds-breadcrumb__sep" aria-hidden="true">chevron_right</span>
+          } @else {
+            <span class="ds-breadcrumb__sep" aria-hidden="true">/</span>
+          }
+        }
+      </li>
+    }
+  </ol>
+</nav>

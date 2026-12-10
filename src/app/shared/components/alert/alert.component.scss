@@ -1,0 +1,86 @@
+@use 'mixins' as ds;
+
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.ds-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ds-border);
+  border-left-width: 4px;
+}
+
+.ds-alert--info {
+  background: var(--ds-info-bg);
+  color: var(--ds-info-ink);
+  border-color: var(--ds-info-border);
+}
+
+.ds-alert--success {
+  background: var(--ds-success-bg);
+  color: var(--ds-success-ink);
+  border-color: var(--ds-success-border);
+}
+
+.ds-alert--warning {
+  background: var(--ds-warn-bg);
+  color: var(--ds-warn-ink);
+  border-color: var(--ds-warn-border);
+}
+
+.ds-alert--error {
+  background: var(--ds-danger-bg);
+  color: var(--ds-danger-ink);
+  border-color: var(--ds-danger-border);
+}
+
+.ds-alert__icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ds-alert__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-alert__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ds-alert__desc {
+  font-size: 13px;
+  opacity: 0.92;
+  margin-top: 2px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.ds-alert__close {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  border: none;
+  background: transparent;
+  color: currentColor;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: -6px -6px -6px 0;
+  flex-shrink: 0;
+
+  &:hover {
+    background: var(--ds-ghost-hover);
+  }
+}

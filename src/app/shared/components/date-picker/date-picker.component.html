@@ -1,0 +1,54 @@
+<div class="ds-datepicker-wrap">
+  @if (label(); as labelText) {
+    <span class="ds-datepicker__label">{{ labelText }}</span>
+  }
+
+  <div class="ds-datepicker" [class.ds-datepicker--disabled]="isDisabled()" role="application" [attr.aria-label]="label() || 'Calendário'">
+    <div class="ds-datepicker__nav">
+      <button
+        type="button"
+        class="ds-datepicker__nav-btn"
+        aria-label="Mês anterior"
+        [disabled]="isDisabled()"
+        (click)="changeMonth(-1)"
+      >
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">chevron_left</span>
+      </button>
+
+      <span class="ds-datepicker__month">{{ monthTitle() }}</span>
+
+      <button
+        type="button"
+        class="ds-datepicker__nav-btn"
+        aria-label="Próximo mês"
+        [disabled]="isDisabled()"
+        (click)="changeMonth(1)"
+      >
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+
+    <div class="ds-datepicker__grid" role="grid">
+      @for (dow of weekdayLabels; track dow) {
+        <span class="ds-datepicker__dow">{{ dow }}</span>
+      }
+
+      @for (day of daysGrid(); track day.iso) {
+        <button
+          type="button"
+          class="ds-datepicker__day"
+          [class.ds-datepicker__day--muted]="!day.inCurrentMonth"
+          [class.ds-datepicker__day--today]="day.isToday"
+          [class.ds-datepicker__day--in-range]="day.isInRange"
+          [class.ds-datepicker__day--selected]="day.isSelected"
+          [disabled]="day.disabled"
+          [attr.aria-label]="day.iso"
+          [attr.aria-pressed]="day.isSelected"
+          (click)="selectDay(day)"
+        >
+          {{ day.day }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

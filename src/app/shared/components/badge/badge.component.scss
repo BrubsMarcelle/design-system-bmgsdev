@@ -1,0 +1,142 @@
+@use 'mixins' as ds;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+}
+
+.ds-badge-anchor {
+  @include ds.touch-target;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  color: var(--ds-ink);
+}
+
+.ds-badge {
+  @include ds.tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ds-badge--count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--ds-danger);
+  color: var(--ds-on-danger);
+  border: 2px solid var(--ds-bg);
+
+  &.ds-badge--tone-primary {
+    background: var(--ds-primary);
+    color: var(--ds-on-primary);
+  }
+
+  &.ds-badge--tone-neutral {
+    background: var(--ds-surface-elevated);
+    color: var(--ds-ink);
+    border-color: var(--ds-border-strong);
+  }
+
+  &.ds-badge--tone-success {
+    background: var(--ds-success-bg);
+    color: var(--ds-success-ink);
+    border-color: var(--ds-success-border);
+  }
+
+  &.ds-badge--tone-warning {
+    background: var(--ds-warn-bg);
+    color: var(--ds-warn-ink);
+    border-color: var(--ds-warn-border);
+  }
+
+  &.ds-badge--tone-info {
+    background: var(--ds-info-bg);
+    color: var(--ds-info-ink);
+    border-color: var(--ds-info-border);
+  }
+}
+
+.ds-badge--dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--ds-primary);
+  border: 2px solid var(--ds-surface);
+
+  &.ds-badge--tone-danger {
+    background: var(--ds-danger);
+  }
+
+  &.ds-badge--tone-success {
+    background: var(--ds-success-border);
+  }
+
+  &.ds-badge--tone-warning {
+    background: var(--ds-warn-border);
+  }
+
+  &.ds-badge--tone-info {
+    background: var(--ds-info-border);
+  }
+
+  &.ds-badge--tone-neutral {
+    background: var(--ds-border-strong);
+  }
+}
+
+.ds-badge--pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--ds-surface-alt);
+  color: var(--ds-ink);
+  border: 1px solid var(--ds-border);
+  gap: var(--space-1);
+}
+
+.ds-badge--pill-primary {
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+  border-color: transparent;
+}
+
+.ds-badge--pill-danger {
+  background: var(--ds-danger);
+  color: var(--ds-on-danger);
+  border-color: transparent;
+}
+
+.ds-badge--pill-success {
+  background: var(--ds-success-bg);
+  color: var(--ds-success-ink);
+  border-color: var(--ds-success-border);
+}
+
+.ds-badge--pill-warning {
+  background: var(--ds-warn-bg);
+  color: var(--ds-warn-ink);
+  border-color: var(--ds-warn-border);
+}
+
+.ds-badge--pill-info {
+  background: var(--ds-info-bg);
+  color: var(--ds-info-ink);
+  border-color: var(--ds-info-border);
+}

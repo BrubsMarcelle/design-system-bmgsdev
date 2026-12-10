@@ -1,0 +1,29 @@
+@if (variant() === 'text') {
+  <div class="ds-skeleton-group" aria-hidden="true">
+    @for (idx of lineItems(); track idx) {
+      <div
+        class="ds-skeleton ds-skeleton--text"
+        [class.ds-skeleton--static]="!animated()"
+        [style.width]="lineWidth(idx, lineItems().length)"
+        [style.height]="resolvedHeight()"
+      ></div>
+    }
+  </div>
+} @else if (variant() === 'circle') {
+  <div
+    class="ds-skeleton ds-skeleton--circle"
+    [class.ds-skeleton--static]="!animated()"
+    [style.width]="resolvedWidth()"
+    [style.height]="resolvedHeight()"
+    aria-hidden="true"
+  ></div>
+} @else {
+  <div
+    class="ds-skeleton ds-skeleton--rect"
+    [class.ds-skeleton--static]="!animated()"
+    [style.width]="resolvedWidth()"
+    [style.height]="resolvedHeight()"
+    aria-hidden="true"
+  ></div>
+}
+<span class="sr-only">{{ ariaLabel() }}</span>

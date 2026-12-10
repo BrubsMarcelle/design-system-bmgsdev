@@ -1,0 +1,69 @@
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+:host(.ds-divider-host--vertical) {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  vertical-align: middle;
+}
+
+.ds-divider {
+  border: none;
+  border-top: 1px solid var(--ds-divider);
+  margin: 6px 0;
+  width: 100%;
+}
+
+.ds-divider--dashed {
+  border-top-style: dashed;
+  border-top-color: var(--ds-border-strong);
+}
+
+.ds-divider-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-ink-muted);
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--ds-divider);
+  }
+}
+
+.ds-divider-label--left::before {
+  flex: 0 0 16px;
+}
+
+.ds-divider-label--dashed {
+  &::before,
+  &::after {
+    border-top-style: dashed;
+    border-top-color: var(--ds-border-strong);
+  }
+}
+
+.ds-divider-label__text {
+  white-space: nowrap;
+}
+
+.ds-divider--vertical {
+  display: inline-block;
+  width: 0;
+  height: 24px;
+  border-left: 1px solid var(--ds-border-strong);
+  margin: 0 var(--space-2);
+  vertical-align: middle;
+
+  &.ds-divider--dashed {
+    border-left-style: dashed;
+  }
+}

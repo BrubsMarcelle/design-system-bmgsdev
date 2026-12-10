@@ -1,0 +1,135 @@
+@use 'mixins' as ds;
+
+:host {
+  display: block;
+  font-family: var(--font-sans);
+}
+
+.ds-steps {
+  @include ds.tabular-nums;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ds-steps--vertical {
+  flex-direction: column;
+  align-items: flex-start;
+
+  .ds-step__connector {
+    width: 2px;
+    height: 20px;
+    margin-left: 13px;
+  }
+}
+
+.ds-step {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-ink-secondary);
+}
+
+.ds-step__content,
+.ds-step__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ds-step__trigger {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  padding: var(--space-1) var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast);
+
+  &:hover:not(:disabled) {
+    background: var(--ds-ghost-hover);
+  }
+
+  &:disabled {
+    color: var(--ds-disabled-ink);
+    cursor: not-allowed;
+  }
+
+  @include ds.reduced-motion {
+    transition: none;
+  }
+}
+
+.ds-step__node {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ds-step--done {
+  color: var(--ds-ink);
+
+  .ds-step__node {
+    background: var(--ds-success-bg);
+    color: var(--ds-success-ink);
+    border-color: var(--ds-success-border);
+  }
+}
+
+.ds-step--active {
+  color: var(--ds-ink);
+  font-weight: 700;
+
+  .ds-step__node {
+    background: var(--ds-primary);
+    color: var(--ds-on-primary);
+    border-color: var(--ds-primary);
+  }
+}
+
+.ds-step--error {
+  color: var(--ds-danger-ink);
+
+  .ds-step__node {
+    background: var(--ds-danger-bg);
+    color: var(--ds-danger-ink);
+    border-color: var(--ds-danger-border);
+  }
+}
+
+.ds-step__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.ds-step__desc {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ds-ink-muted);
+}
+
+.ds-step__connector {
+  width: 20px;
+  height: 1.5px;
+  background: var(--ds-border-strong);
+  flex-shrink: 0;
+}

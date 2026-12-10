@@ -1,0 +1,76 @@
+<div class="ds-upload" [class.ds-upload--disabled]="isDisabled()">
+  @if (label(); as labelText) {
+    <span class="ds-upload__label">{{ labelText }}</span>
+  }
+
+  <input
+    #fileInput
+    type="file"
+    class="sr-only"
+    [accept]="accept()"
+    [multiple]="multiple()"
+    [disabled]="isDisabled()"
+    (change)="onInputChange($event)"
+  />
+
+  @if (compact()) {
+    <ds-button
+      variant="outline"
+      iconLeft="upload_file"
+      [disabled]="isDisabled()"
+      (clicked)="openFileDialog()"
+    >
+      {{ buttonLabel() }}
+    </ds-button>
+  } @else {
+    <div
+      class="ds-dropzone"
+      [class.ds-dropzone--dragging]="isDragging()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave()"
+      (drop)="onDrop($event)"
+    >
+      <span class="material-symbols-outlined ds-icon--lg ds-dropzone__icon" aria-hidden="true">
+        cloud_upload
+      </span>
+      <div class="ds-dropzone__title">{{ title() }}</div>
+      <div class="ds-dropzone__hint">{{ computedHint() }}</div>
+      <ds-button
+        variant="outline"
+        iconLeft="attach_file"
+        [disabled]="isDisabled()"
+        (clicked)="openFileDialog()"
+      >
+        {{ buttonLabel() }}
+      </ds-button>
+    </div>
+  }
+
+  @if (value().length > 0) {
+    <ul class="ds-upload__list">
+      @for (item of value(); track item.id) {
+        <li class="ds-upload__item" [class.ds-upload__item--error]="item.status === 'error'">
+          <span class="ds-upload__file-info">
+            <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">description</span>
+            <span class="ds-upload__file-name">{{ item.name }}</span>
+          </span>
+
+          <span class="ds-upload__file-meta">
+            <span class="ds-upload__progress">
+              {{ item.status === 'uploading' ? item.progress + '%' : formatSize(item.size) }}
+            </span>
+            <button
+              type="button"
+              class="ds-upload__remove"
+              [disabled]="isDisabled()"
+              [attr.aria-label]="'Remover ' + item.name"
+              (click)="removeFile(item)"
+            >
+              <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">close</span>
+            </button>
+          </span>
+        </li>
+      }
+    </ul>
+  }
+</div>

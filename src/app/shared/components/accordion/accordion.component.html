@@ -1,0 +1,41 @@
+<div class="ds-accordion">
+  @for (item of items(); track item.id) {
+    @let expanded = isExpanded(item.id);
+    <div
+      class="ds-accordion__item"
+      [class.ds-accordion__item--open]="expanded"
+      [class.ds-accordion__item--disabled]="item.disabled"
+    >
+      <button
+        type="button"
+        class="ds-accordion__trigger"
+        [id]="'ds-acc-btn-' + item.id"
+        [disabled]="item.disabled"
+        [attr.aria-expanded]="expanded"
+        [attr.aria-controls]="'ds-acc-panel-' + item.id"
+        (click)="toggleItem(item)"
+      >
+        <span class="ds-accordion__title-group">
+          @if (item.icon; as iconName) {
+            <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ iconName }}</span>
+          }
+          <span>{{ item.title }}</span>
+        </span>
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">
+          {{ expanded ? 'expand_less' : 'expand_more' }}
+        </span>
+      </button>
+
+      @if (expanded) {
+        <div
+          class="ds-accordion__panel"
+          role="region"
+          [id]="'ds-acc-panel-' + item.id"
+          [attr.aria-labelledby]="'ds-acc-btn-' + item.id"
+        >
+          {{ item.content }}
+        </div>
+      }
+    </div>
+  }
+</div>

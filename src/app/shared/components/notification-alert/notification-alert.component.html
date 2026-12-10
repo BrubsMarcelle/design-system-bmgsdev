@@ -1,0 +1,35 @@
+@if (open()) {
+  <div
+    class="ds-toast"
+    [class]="'ds-toast ds-toast--' + tone() + ' ds-toast--pos-' + position()"
+    role="status"
+    [attr.aria-live]="tone() === 'error' ? 'assertive' : 'polite'"
+  >
+    <span class="material-symbols-outlined ds-toast__icon" aria-hidden="true">
+      {{ resolvedIcon() }}
+    </span>
+
+    <div class="ds-toast__body">
+      <div class="ds-toast__title">{{ title() }}</div>
+      @if (message(); as msgText) {
+        <div class="ds-toast__desc">{{ msgText }}</div>
+      }
+      @if (actionLabel(); as actionText) {
+        <button type="button" class="ds-toast__action" (click)="onAction()">
+          {{ actionText }}
+        </button>
+      }
+    </div>
+
+    @if (dismissible()) {
+      <button
+        type="button"
+        class="ds-toast__close"
+        aria-label="Fechar notificação"
+        (click)="dismiss()"
+      >
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">close</span>
+      </button>
+    }
+  </div>
+}

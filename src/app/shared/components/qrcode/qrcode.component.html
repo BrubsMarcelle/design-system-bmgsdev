@@ -1,0 +1,27 @@
+<div class="ds-qr" role="img" [attr.aria-label]="ariaLabel() + ': ' + value()">
+  <svg
+    class="ds-qr__matrix"
+    [attr.width]="size()"
+    [attr.height]="size()"
+    [attr.viewBox]="viewBox()"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+  >
+    @for (cell of activeCells(); track cell.y * 100 + cell.x) {
+      <rect
+        class="ds-qr__cell"
+        [attr.x]="cell.x"
+        [attr.y]="cell.y"
+        width="1"
+        height="1"
+        rx="0.12"
+      />
+    }
+  </svg>
+
+  @if (badgeIcon(); as iconName) {
+    <span class="ds-qr__badge" aria-hidden="true">
+      <span class="material-symbols-outlined ds-icon--sm">{{ iconName }}</span>
+    </span>
+  }
+</div>

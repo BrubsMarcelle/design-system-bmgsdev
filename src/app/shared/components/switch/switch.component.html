@@ -1,0 +1,28 @@
+<button
+  type="button"
+  role="switch"
+  class="ds-switch"
+  [id]="switchId()"
+  [class.ds-switch--on]="value()"
+  [class.ds-switch--disabled]="isDisabled()"
+  [disabled]="isDisabled()"
+  [attr.aria-checked]="value()"
+  [attr.aria-label]="ariaLabel() || label()"
+  (click)="toggle()"
+  (blur)="onBlur()"
+>
+  <span class="ds-switch__track" aria-hidden="true">
+    <span class="ds-switch__thumb"></span>
+  </span>
+
+  @if (label() || caption()) {
+    <span class="ds-switch__text">
+      @if (label(); as labelText) {
+        <span class="ds-check-label">{{ labelText }}</span>
+      }
+      @if (caption(); as captionText) {
+        <span class="ds-check-caption">{{ captionText }}</span>
+      }
+    </span>
+  }
+</button>

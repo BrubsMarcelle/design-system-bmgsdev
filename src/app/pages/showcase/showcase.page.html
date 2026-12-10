@@ -1,0 +1,962 @@
+<div class="vitrine-layout" id="top">
+  <!-- Desktop Docked Full-Height Left Sidebar -->
+  <aside class="vitrine-aside">
+    <ds-sidebar
+      [docked]="true"
+      [searchable]="true"
+      brandName="BMGS.Dev"
+      brandSubtitle="Design System | Angular 21 | SCSS"
+      [sections]="navSections"
+      [(activeItemId)]="activeNavId"
+      [(collapsed)]="navSidebarCollapsed"
+      [profile]="navProfile"
+      ariaLabel="Menu lateral da vitrine"
+      (itemSelected)="onNavSelect($event)"
+    >
+      <ds-button
+        dsSidebarFooterActions
+        variant="ghost"
+        [iconOnly]="true"
+        [iconLeft]="theme() === 'light' ? 'dark_mode' : 'light_mode'"
+        ariaLabel="Alternar tema claro ou escuro"
+        (clicked)="toggleTheme()"
+      />
+    </ds-sidebar>
+  </aside>
+
+  <!-- Main Vitrine Content -->
+  <div class="vitrine-main">
+    <div class="vitrine-content">
+    <!-- Hero Header + 15-Color Palette Strip -->
+    <header class="vitrine-hero">
+      <div class="vitrine-hero__top">
+        <div class="vitrine-mobile-trigger">
+          <ds-button
+            variant="outline"
+            iconLeft="menu"
+            [iconOnly]="true"
+            ariaLabel="Abrir navegação da vitrine"
+            (clicked)="mobileNavOpen.set(true)"
+          />
+        </div>
+
+        <ds-title-subtitle
+          kicker="BMGS.Dev | Design System"
+          title="Catálogo & Vitrine de Componentes"
+          subtitle="40 componentes standalone customizados do zero — Signals, Zoneless, ControlValueAccessor, WCAG AA e Light/Dark Mode."
+          variant="display"
+          [headingLevel]="1"
+        >
+          <div dsTitleActions class="vitrine-hero__actions">
+            <ds-button
+              variant="outline"
+              iconLeft="explore"
+              (clicked)="tourStep.set(0); tourOverlayOpen.set(true)"
+            >
+              Tour Guiado
+            </ds-button>
+            <ds-button
+              variant="primary"
+              [iconLeft]="theme() === 'light' ? 'dark_mode' : 'light_mode'"
+              [ariaPressed]="theme() === 'dark'"
+              (clicked)="toggleTheme()"
+            >
+              {{ theme() === 'light' ? 'Dark Mode' : 'Light Mode' }}
+            </ds-button>
+          </div>
+        </ds-title-subtitle>
+      </div>
+
+      <div class="vitrine-badges">
+        <ds-badge variant="pill" tone="primary" value="40 / 40 Componentes" />
+        <ds-badge variant="pill" tone="success" value="Zero Angular Material" />
+        <ds-badge variant="pill" tone="info" value="Zoneless + Signals" />
+        <ds-badge variant="pill" value="Catamaran + Material Symbols" />
+      </div>
+
+      <!-- 15-Color Atelier Palette Strip -->
+      <div class="palette-strip" aria-label="Paleta de 15 cores Atelier">
+        @for (sw of paletteSwatches; track sw.token) {
+          <div class="palette-chip">
+            <span class="palette-chip__swatch" [style.background-color]="sw.cssVar"></span>
+            <span class="palette-chip__name">{{ sw.token }}</span>
+            <span class="palette-chip__hex">{{ sw.hex }}</span>
+          </div>
+        }
+      </div>
+    </header>
+    <!-- ====================================================================
+         GRUPO 1 — FUNDAÇÃO & TIPOGRAFIA (8 COMPONENTES)
+         ==================================================================== -->
+    @if (isGroupVisible('group-1')) {
+      <section class="vitrine-section" id="sec-group-1">
+        <div class="vitrine-section__head">
+          <ds-title-subtitle
+            kicker="Grupo 1 • 8 Componentes"
+            title="Fundação & Tipografia"
+            subtitle="Hierarquia Catamaran, divisores, contadores, tags, placeholders de carregamento, mídia e QR Code."
+            variant="page"
+            [headingLevel]="2"
+          />
+        </div>
+
+        <div class="vitrine-grid">
+          @if (isCardVisible('group-1', '01 title subtitle ds-title-subtitle tipografia titulo subtitulo kicker')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="01 • Tipografia" title="Title & Subtitle" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-title-subtitle&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-title-subtitle
+                  kicker="Kicker • 11px Bold"
+                  title="Display Page Title"
+                  subtitle="Subtítulo de apoio em Catamaran Regular 15px."
+                  variant="page"
+                  [headingLevel]="3"
+                />
+                <ds-title-subtitle
+                  title="Section Title (Semibold)"
+                  subtitle="Metadados secundários em 13px."
+                  variant="section"
+                  [headingLevel]="4"
+                />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-1', '02 divider ds-divider separador linha divisor')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="02 • Estrutura" title="Divider" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-divider&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-divider />
+                <ds-divider variant="dashed" />
+                <ds-divider label="Rótulo Centralizado" />
+                <ds-divider label="Alinhado à Esquerda" labelAlign="left" variant="dashed" />
+                <div class="specimen-row">
+                  <span>Tokens</span>
+                  <ds-divider orientation="vertical" />
+                  <span>Mixins</span>
+                  <ds-divider orientation="vertical" variant="dashed" />
+                  <span>Temas</span>
+                </div>
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-1', '03 badge ds-badge contador pill dot status')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="03 • Indicador" title="Badge" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-badge&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-row">
+                <ds-badge variant="count" [value]="12" ariaLabel="12 notificações">
+                  <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+                </ds-badge>
+                <ds-badge variant="count" [value]="128" [max]="99" tone="primary" ariaLabel="99+ mensagens">
+                  <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                </ds-badge>
+                <ds-badge variant="dot" ariaLabel="Não lido">
+                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                </ds-badge>
+                <ds-badge variant="pill" value="Neutral" />
+                <ds-badge variant="pill" tone="primary" value="Active • v21" />
+                <ds-badge variant="pill" tone="success" value="WCAG AA" />
+                <ds-badge variant="pill" tone="danger" value="3 Errors" />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-1', '04 tags ds-tags chip etiqueta removivel selecionavel')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="04 • Taxonomia" title="Tags" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-tags&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-row">
+                <ds-tags label="Neutral" />
+                <ds-tags label="Selecionável" icon="bolt" [selectable]="true" [(selected)]="angularTagSelected" />
+                <ds-tags label="Stable" tone="success" />
+                <ds-tags label="Warning" tone="warning" />
+                @for (tag of removableTags(); track tag) {
+                  <ds-tags [label]="tag" tone="danger" [removable]="true" (removed)="removeTag(tag)" />
+                }
+                @if (removableTags().length === 0) {
+                  <ds-button variant="ghost" size="sm" iconLeft="refresh" (clicked)="resetTags()">
+                    Restaurar tags
+                  </ds-button>
+                }
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-1', '05 skeleton ds-skeleton shimmer loading placeholder')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="05 • Loading" title="Skeleton" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-skeleton&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <div class="specimen-row specimen-row--nowrap">
+                  <ds-skeleton variant="circle" width="44px" height="44px" />
+                  <ds-skeleton variant="text" [lines]="2" />
+                </div>
+                <ds-skeleton variant="rect" height="56px" />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-1', '06 spin ds-spin spinner carregando loading')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="06 • Progresso" title="Spin" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-spin&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-row">
+                <ds-spin size="sm" />
+                <ds-spin size="md" />
+                <ds-spin size="lg" label="Carregando módulo..." />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-1', '07 image ds-image imagem foto aspect ratio')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="07 • Mídia" title="Image" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-image&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-row specimen-row--bottom">
+                <ds-image ratio="1x1" placeholderIcon="image" placeholderLabel="1:1" />
+                <ds-image ratio="4x3" placeholderIcon="photo" placeholderLabel="4:3" />
+                <ds-image ratio="16x9" placeholderIcon="panorama" placeholderLabel="16:9" />
+                <ds-image ratio="full" placeholderIcon="person" placeholderLabel="Full" />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-1', '08 qrcode ds-qrcode qr code matriz svg')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="08 • Código" title="QRCode" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-qrcode&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-row">
+                <ds-qrcode value="https://atelier.bmgs.dev/angular-21" [size]="108" />
+                <ds-qrcode value="zoneless-signals-scss" [size]="108" [badgeIcon]="null" />
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ====================================================================
+         GRUPO 2 — AÇÕES & NAVEGAÇÃO (7 COMPONENTES)
+         ==================================================================== -->
+    @if (isGroupVisible('group-2')) {
+      <section class="vitrine-section" id="sec-group-2">
+        <div class="vitrine-section__head">
+          <ds-title-subtitle
+            kicker="Grupo 2 • 7 Componentes"
+            title="Ações & Navegação"
+            subtitle="Botões, barra lateral multi-modo (expandida, rail e drawer), breadcrumbs, paginação, abas, etapas e menus flutuantes."
+            variant="page"
+            [headingLevel]="2"
+          />
+        </div>
+
+        <div class="vitrine-grid">
+          @if (isCardVisible('group-2', '09 button ds-button botao acao primary secondary outline ghost danger')) {
+            <article class="specimen-card specimen-card--wide">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="09 • Ação" title="Button" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-button&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <div class="specimen-row">
+                  <ds-button variant="primary">Primary</ds-button>
+                  <ds-button variant="secondary">Secondary</ds-button>
+                  <ds-button variant="outline">Outline</ds-button>
+                  <ds-button variant="ghost">Ghost</ds-button>
+                  <ds-button variant="danger">Danger</ds-button>
+                </div>
+                <div class="specimen-row">
+                  <ds-button variant="primary" iconLeft="add">Ícone Esquerda</ds-button>
+                  <ds-button variant="outline" iconRight="arrow_forward">Ícone Direita</ds-button>
+                  <ds-button variant="outline" iconLeft="settings" [iconOnly]="true" ariaLabel="Configurações" />
+                  <ds-button variant="primary" [loading]="buttonLoading()" (clicked)="triggerButtonLoading()">
+                    {{ buttonLoading() ? 'Processando…' : 'Simular Loading' }}
+                  </ds-button>
+                  <ds-button variant="primary" [disabled]="true">Disabled</ds-button>
+                </div>
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-2', '10 sidebar ds-sidebar menu lateral rail drawer navegacao')) {
+            <article class="specimen-card specimen-card--wide">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="10 • Layout" title="Sidebar (Expanded, Rail & Drawer)" variant="section" [headingLevel]="3" />
+                <div class="specimen-row">
+                  <code class="selector-chip">&lt;ds-sidebar&gt;</code>
+                  <ds-button variant="outline" size="sm" iconLeft="dock_to_right" (clicked)="specimenDrawerOpen.set(true)">
+                    Testar Drawer Mobile
+                  </ds-button>
+                </div>
+              </div>
+              <ds-divider />
+              <div class="specimen-row specimen-row--top">
+                <ds-sidebar
+                  brandName="Atelier UI"
+                  brandSubtitle="Specimen"
+                  [sections]="specimenSidebarSections"
+                  [(activeItemId)]="specimenSidebarActive"
+                  [(collapsed)]="specimenSidebarCollapsed"
+                  [searchable]="true"
+                  [profile]="navProfile"
+                  ariaLabel="Espécime sidebar expandida"
+                />
+                <ds-sidebar
+                  mode="rail"
+                  [sections]="specimenSidebarSections"
+                  [(activeItemId)]="specimenSidebarActive"
+                  [profile]="navProfile"
+                  ariaLabel="Espécime sidebar rail"
+                />
+              </div>
+              <ds-sidebar
+                mode="drawer"
+                drawerOverlay="fixed"
+                [(drawerOpen)]="specimenDrawerOpen"
+                brandName="Atelier Drawer"
+                [sections]="specimenSidebarSections"
+                [(activeItemId)]="specimenSidebarActive"
+                [profile]="navProfile"
+                ariaLabel="Espécime drawer mobile"
+              />
+            </article>
+          }
+
+          @if (isCardVisible('group-2', '11 breadcrumb ds-breadcrumb trilha navegacao caminho')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="11 • Trilha" title="Breadcrumb" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-breadcrumb&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-breadcrumb [items]="breadcrumbItems" separator="chevron" [maxItems]="3" />
+                <ds-breadcrumb [items]="breadcrumbItems" separator="slash" />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-2', '12 pagination ds-pagination paginacao pagina')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="12 • Listagem" title="Pagination" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-pagination&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-pagination [(currentPage)]="currentPage" [(pageSize)]="pageSize" [totalItems]="300" />
+                <ds-pagination [(currentPage)]="currentPage" [totalPages]="12" [compact]="true" [showPageSizeSelector]="false" />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-2', '13 tab ds-tab abas tabs tablist')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="13 • Alternância" title="Tab" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-tab&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-tab [items]="demoTabs" [(activeTabId)]="demoActiveTab">
+                <p class="demo-note">
+                  Painel ativo: <strong>{{ demoActiveTab() }}</strong> (suporte a setas do teclado).
+                </p>
+              </ds-tab>
+            </article>
+          }
+
+          @if (isCardVisible('group-2', '14 steps ds-steps etapas passo stepper')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="14 • Fluxo" title="Steps" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-steps&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-steps [items]="stepsItems" [(activeIndex)]="activeStepIndex" [clickable]="true" />
+            </article>
+          }
+
+          @if (isCardVisible('group-2', '15 dropdown ds-dropdown menu flutuante opcoes')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="15 • Menu" title="Dropdown" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-dropdown&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-row">
+                <ds-dropdown label="Opções do Módulo" [items]="dropdownItems" [(selectedId)]="selectedDropdownId" />
+                <ds-badge variant="pill" tone="primary" [value]="'Ativo: ' + (selectedDropdownId() ?? 'nenhum')" />
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ====================================================================
+         GRUPO 3 — FORMULÁRIOS & CONTROLES (12 COMPONENTES)
+         ==================================================================== -->
+    @if (isGroupVisible('group-3')) {
+      <section class="vitrine-section" id="sec-group-3">
+        <div class="vitrine-section__head">
+          <ds-title-subtitle
+            kicker="Grupo 3 • 12 Componentes"
+            title="Formulários & Controles"
+            subtitle="Todos integrados com Signal model() e ControlValueAccessor (compatível com ReactiveForms e Template-driven)."
+            variant="page"
+            [headingLevel]="2"
+          />
+        </div>
+
+        <div class="vitrine-grid">
+          @if (isCardVisible('group-3', '16 form ds-form ds-form-field formulario campo validacao')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="16 • Container" title="Form & ReactiveForms" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-form&gt;</code>
+              </div>
+              <ds-divider />
+              <form [formGroup]="specForm" (ngSubmit)="onFormSubmit()" class="specimen-stack">
+                <ds-form-field
+                  label="Seletor do Componente"
+                  forId="vitrine-rf-sel"
+                  [required]="true"
+                  helperText="Prefixo obrigatório ds- em kebab-case."
+                >
+                  <ds-input id="vitrine-rf-sel" formControlName="selector" [clearable]="true" />
+                </ds-form-field>
+                <ds-checkbox label="Aplicação Zoneless" formControlName="zoneless" />
+                @if (formSubmittedMessage(); as msg) {
+                  <ds-badge variant="pill" tone="success" [value]="msg" />
+                }
+                <div class="specimen-row specimen-row--right">
+                  <ds-button variant="outline" type="reset" (clicked)="specForm.reset()">Limpar</ds-button>
+                  <ds-button variant="primary" type="submit">Salvar</ds-button>
+                </div>
+              </form>
+              <ds-divider label="ds-form inline" labelAlign="left" />
+              <ds-form layout="inline" gap="sm">
+                <ds-form-field label="Prefixo" forId="vitrine-prefix" layout="inline">
+                  <ds-input id="vitrine-prefix" value="ds-" />
+                </ds-form-field>
+                <div dsFormActions>
+                  <ds-button variant="secondary" type="submit">OK</ds-button>
+                </div>
+              </ds-form>
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '17 input ds-input campo texto busca clearable')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="17 • Entrada" title="Input" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-input&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-input label="Com ícone leading" iconLeft="search" placeholder="Filtrar..." [(value)]="inputSearchVal" />
+                <ds-input label="Com botão limpar" [(value)]="inputClearableVal" [clearable]="true" />
+                <ds-input label="Estado de erro" value="valor inválido" errorText="Formato de token não permitido." />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '18 text-area ds-text-area textarea texto multilinha contador')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="18 • Multilinha" title="Text Area" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-text-area&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-text-area
+                label="Regras SCSS Customizadas"
+                [(value)]="textAreaVal"
+                [maxLength]="24"
+                helperText="Contador tabular-nums integrado."
+              />
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '19 checkbox ds-checkbox caixa selecao indeterminate')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="19 • Booleano" title="Checkbox" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-checkbox&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-row">
+                <ds-checkbox label="Unchecked" caption="Padrão" [(value)]="checkUnchecked" />
+                <ds-checkbox label="Checked" caption="Ativo" [(value)]="checkChecked" />
+                <ds-checkbox label="Indeterminate" caption="Parcial" [(indeterminate)]="checkIndeterminate" />
+                <ds-checkbox label="Disabled" caption="Bloqueado" [value]="true" [disabled]="true" />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '20 radio-button ds-radio-button radio grupo opcao unica')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="20 • Escolha Única" title="Radio Button" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-radio-button&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-radio-button label="Modo de Superfície" [options]="radioOptions" [(value)]="radioValue" />
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '21 switch ds-switch toggle alternador booleano')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="21 • Toggle" title="Switch" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-switch&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-row">
+                <ds-switch label="Desligado" [(value)]="switchOff" />
+                <ds-switch label="Ligado" [(value)]="switchOn" />
+                <ds-switch label="Desabilitado" [value]="true" [disabled]="true" />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '22 select ds-select combobox multi-select tags')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="22 • Combobox" title="Select (Single & Multi)" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-select&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-select
+                  label="Single Select com Busca"
+                  [options]="selectOptions"
+                  [(value)]="singleSelectValue"
+                  [searchable]="true"
+                  [clearable]="true"
+                />
+                <ds-select
+                  label="Multi-Select com Tags"
+                  [options]="selectOptions"
+                  [(value)]="multiSelectValue"
+                  [multiple]="true"
+                  [clearable]="true"
+                />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '23 slider ds-slider barra intervalo range')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="23 • Escala" title="Slider" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-slider&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-slider label="Valor Contínuo" unit="px" [(value)]="sliderSingle" />
+                <ds-slider label="Intervalo Duplo (Range)" [range]="true" unit="%" [(value)]="sliderRange" />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '24 rate ds-rate estrelas avaliacao rating')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="24 • Classificação" title="Rate" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-rate&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-rate label="Fidelidade Visual (allowHalf)" [allowHalf]="true" [(value)]="ratingValue" />
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '25 date-picker ds-date-picker calendario data range')) {
+            <article class="specimen-card specimen-card--wide">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="25 • Calendário" title="Date Picker (Single & Range)" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-date-picker&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-row specimen-row--top">
+                <ds-date-picker label="Data Única" [(value)]="singleDate" />
+                <ds-date-picker label="Período (Range)" [range]="true" [(value)]="rangeDate" />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '26 color-picker ds-color-picker cor paleta hex matiz')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="26 • Cor" title="Color Picker" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-color-picker&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-color-picker label="Swatches Atelier & Matiz" [(value)]="pickedColor" />
+            </article>
+          }
+
+          @if (isCardVisible('group-3', '27 upload ds-upload arquivo dropzone drag drop')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="27 • Arquivos" title="Upload" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-upload&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-upload label="Dropzone & Lista" accept=".scss,.css,.json" [(value)]="uploadedFiles" />
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ====================================================================
+         GRUPO 4 — EXIBIÇÃO DE DADOS & CONTAINERS (7 COMPONENTES)
+         ==================================================================== -->
+    @if (isGroupVisible('group-4')) {
+      <section class="vitrine-section" id="sec-group-4">
+        <div class="vitrine-section__head">
+          <ds-title-subtitle
+            kicker="Grupo 4 • 7 Componentes"
+            title="Exibição de Dados & Containers"
+            subtitle="Cards em 3 variantes, accordion, tabela responsiva ordenável/selecionável, timeline, empty, result e barras/anéis de progresso."
+            variant="page"
+            [headingLevel]="2"
+          />
+        </div>
+
+        <div class="vitrine-grid">
+          @if (isCardVisible('group-4', '28 cards ds-cards cartao card container media')) {
+            <article class="specimen-card specimen-card--wide">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="28 • Superfície" title="Cards" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-cards&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="cards-showcase-grid">
+                <ds-cards variant="standard" mediaIcon="widgets" title="Standard Card" subtitle="Slots estruturais">
+                  Superfície com borda 1px e slots de mídia, header, body e footer.
+                  <ds-button dsCardFooter variant="ghost" size="sm">Detalhes</ds-button>
+                </ds-cards>
+                <ds-cards variant="elevated" title="Elevated Card" subtitle="Camada destacada" [interactive]="true">
+                  Borda reforçada e sombra flutuante semântica nos temas Light e Dark.
+                </ds-cards>
+                <ds-cards variant="horizontal" mediaIcon="view_agenda" title="Horizontal Card">
+                  Layout lateral para resumos compactos e itens de mídia.
+                </ds-cards>
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-4', '29 accordion ds-accordion sanfona expansivel painel')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="29 • Revelação" title="Accordion" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-accordion&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-accordion [items]="accordionItems" [(expandedIds)]="accordionExpanded" [multiple]="true" />
+            </article>
+          }
+
+          @if (isCardVisible('group-4', '30 table ds-table tabela ordenavel selecionavel dados')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="30 • Grade Tabular" title="Table" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-table&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-table
+                caption="Tokens Semânticos"
+                [columns]="tableColumns"
+                [rows]="tableRows"
+                [selectable]="true"
+                [(selectedIds)]="selectedTableRows"
+              />
+            </article>
+          }
+
+          @if (isCardVisible('group-4', '31 timeline ds-timeline linha do tempo cronologico')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="31 • Cronologia" title="Timeline" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-timeline&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-timeline [items]="timelineItems" />
+            </article>
+          }
+
+          @if (isCardVisible('group-4', '32 empty ds-empty estado vazio placeholder')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="32 • Placeholder" title="Empty" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-empty&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-empty
+                icon="inbox"
+                title="Nenhum Token Selecionado"
+                description="Selecione um módulo para inspecionar seus bindings SCSS."
+                [compact]="true"
+              >
+                <ds-button variant="primary" size="sm" iconLeft="add">Criar Partial</ds-button>
+              </ds-empty>
+            </article>
+          }
+
+          @if (isCardVisible('group-4', '33 result ds-result resultado feedback sucesso erro')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="33 • Status" title="Result" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-result&gt;</code>
+              </div>
+              <ds-divider />
+              <ds-result
+                status="success"
+                title="Build Validado com Sucesso"
+                description="Todos os 40 componentes passaram na checagem strictTemplates."
+              >
+                <ds-button variant="primary" size="sm">Continuar</ds-button>
+                <ds-button variant="outline" size="sm">Ver Logs</ds-button>
+              </ds-result>
+            </article>
+          }
+
+          @if (isCardVisible('group-4', '34 progress ds-progress progresso barra anel circular')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="34 • Métrica" title="Progress (Linear & Circular)" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-progress&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-progress label="Compilação SCSS" [value]="progressValue()" />
+                <ds-progress label="Indeterminado" [indeterminate]="true" [showLabel]="false" />
+                <div class="specimen-row">
+                  <ds-progress variant="circular" [value]="progressValue()" />
+                  <ds-progress variant="circular" [value]="100" tone="success" />
+                  <ds-button variant="outline" size="sm" (clicked)="progressValue.set((progressValue() + 15) % 105)">
+                    Avançar +15%
+                  </ds-button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ====================================================================
+         GRUPO 5 — FEEDBACK & SOBREPOSIÇÕES / OVERLAYS (6 COMPONENTES)
+         ==================================================================== -->
+    @if (isGroupVisible('group-5')) {
+      <section class="vitrine-section" id="sec-group-5">
+        <div class="vitrine-section__head">
+          <ds-title-subtitle
+            kicker="Grupo 5 • 6 Componentes"
+            title="Feedback & Sobreposições (Overlays)"
+            subtitle="Alertas inline, toasts flutuantes, snackbar, modal com focus trap, popover direcional e tour guiado."
+            variant="page"
+            [headingLevel]="2"
+          >
+            <ds-button dsTitleActions variant="outline" size="sm" iconLeft="refresh" (clicked)="restoreAlerts()">
+              Restaurar Alertas Fechados
+            </ds-button>
+          </ds-title-subtitle>
+        </div>
+
+        <div class="vitrine-grid">
+          @if (isCardVisible('group-5', '35 alert ds-alert alerta banner aviso erro')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="35 • Banner" title="Alert" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-alert&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-alert variant="info" title="Info" description="Aviso informativo com borda acentuada." [(open)]="alertInfoOpen" />
+                <ds-alert variant="success" title="Success" description="Tokens salvos com sucesso." [(open)]="alertSuccessOpen" />
+                <ds-alert variant="warning" title="Warning" description="Verifique espaçamento mínimo." [(open)]="alertWarnOpen" />
+                <ds-alert variant="error" title="Error" description="Falha de contraste detectada." [(open)]="alertErrorOpen" />
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-5', '36 notification-alert ds-notification-alert toast notificacao flutuante')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="36 • Toast" title="Notification Alert" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-notification-alert&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-notification-alert
+                  tone="info"
+                  title="Build Concluído"
+                  message="40 componentes compilados sem dependências externas."
+                  actionLabel="Abrir Snackbar"
+                  [(open)]="inlineToastOpen"
+                  (actionClick)="fixedSnackbarOpen.set(true)"
+                />
+                <ds-button variant="outline" iconLeft="notifications_active" (clicked)="floatingToastOpen.set(true)">
+                  Disparar Toast no Topo Direito (4s)
+                </ds-button>
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-5', '37 snackbar ds-snackbar barra inferior mensagem')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="37 • Mensagem Rápida" title="Snackbar" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-snackbar&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-snackbar
+                  position="inline"
+                  message="Token atualizado em _themes.scss."
+                  actionLabel="Desfazer"
+                  [(open)]="inlineSnackbarOpen"
+                />
+                <ds-button variant="primary" (clicked)="fixedSnackbarOpen.set(true)">
+                  Disparar Snackbar Inferior (4s)
+                </ds-button>
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-5', '38 modal ds-modal dialogo janela overlay focus trap')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="38 • Diálogo" title="Modal" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-modal&gt;</code>
+              </div>
+              <ds-divider />
+              <p class="demo-note">
+                Suporta focus trap por teclado (`Tab` / `Shift+Tab`), fechamento por `Escape`, clique no backdrop e restauração automática do foco.
+              </p>
+              <div class="specimen-row">
+                <ds-button variant="danger" iconLeft="open_in_new" (clicked)="modalOpen.set(true)">
+                  Abrir Modal Demonstrativo
+                </ds-button>
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-5', '39 popover ds-popover balao contextual seta')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="39 • Contextual" title="Popover" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-popover&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-row">
+                <ds-popover
+                  title="Binding Semântico"
+                  content="Responde automaticamente ao atributo [data-theme] em tempo real."
+                  placement="bottom"
+                  [(open)]="popoverOpen"
+                >
+                  <ds-button dsPopoverTrigger variant="outline" iconRight="expand_more">
+                    Exibir Popover
+                  </ds-button>
+                  <ng-container dsPopoverActions>
+                    <ds-button variant="primary" size="sm" (clicked)="popoverOpen.set(false)">Entendi</ds-button>
+                  </ng-container>
+                </ds-popover>
+              </div>
+            </article>
+          }
+
+          @if (isCardVisible('group-5', '40 tour ds-tour onboarding guia etapas spotlight')) {
+            <article class="specimen-card">
+              <div class="specimen-card__top">
+                <ds-title-subtitle kicker="40 • Onboarding" title="Tour" variant="section" [headingLevel]="3" />
+                <code class="selector-chip">&lt;ds-tour&gt;</code>
+              </div>
+              <ds-divider />
+              <div class="specimen-stack">
+                <ds-tour
+                  displayMode="inline"
+                  [steps]="tourSteps"
+                  [(open)]="tourInlineOpen"
+                  [(currentStep)]="tourStep"
+                />
+                <div class="specimen-row">
+                  <ds-button variant="outline" size="sm" iconLeft="slideshow" (clicked)="tourStep.set(0); tourOverlayOpen.set(true)">
+                    Abrir Tour em Overlay
+                  </ds-button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
+    </div>
+  </div>
+
+  <!-- Global Overlays Triggered From Vitrine -->
+  <ds-notification-alert
+    tone="success"
+    position="top-right"
+    title="BMGS.Dev | Design System"
+    message="Toast flutuante renderizado com tokens do tema atual."
+    [durationMs]="4000"
+    [(open)]="floatingToastOpen"
+  />
+
+  <ds-snackbar
+    position="bottom-center"
+    message="Ação executada na vitrine de componentes."
+    actionLabel="Fechar"
+    [durationMs]="4000"
+    [(open)]="fixedSnackbarOpen"
+    (actionClick)="fixedSnackbarOpen.set(false)"
+  />
+
+  <ds-modal title="Confirmar Alteração de Tokens" [(open)]="modalOpen" size="md">
+    Alterações nos tokens semânticos <code>var(--ds-*)</code> propagam instantaneamente por todos os 40 componentes sem recarregar a página.
+    <ng-container dsModalFooter>
+      <ds-button variant="outline" (clicked)="modalOpen.set(false)">Cancelar</ds-button>
+      <ds-button variant="primary" (clicked)="modalOpen.set(false)">Confirmar</ds-button>
+    </ng-container>
+  </ds-modal>
+
+  <ds-tour
+    displayMode="overlay"
+    [steps]="tourSteps"
+    [(open)]="tourOverlayOpen"
+    [(currentStep)]="tourStep"
+  />
+</div>

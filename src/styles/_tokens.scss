@@ -1,0 +1,55 @@
+// ============================================================================
+// Atelier Angular SCSS Design System — Raw Tokens & Breakpoints
+// ============================================================================
+
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+:root {
+  // Raw 15-Color Palette Tokens
+  --color-1: #f2e3c6;
+  --color-2: #ffc6a5;
+  --color-3: #e6324b;
+  --color-4: #2b2b2b;
+  --color-5: #353634;
+  --color-6: #011498;
+  --color-7: #30143a;
+  --color-8: #e2d6f3;
+  --color-9: #71749b;
+  --color-10: #afa7c3;
+  --color-11: #171e94;
+  --color-12: #064ef8;
+  --color-13: #2555e8;
+  --color-14: #2a326d;
+  --color-15: #f0ddff;
+
+  // Typography
+  --font-sans: 'Catamaran', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  // Shape & Radii
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  // Spacing Scale (4px base)
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  // Motion
+  --motion-fast: 120ms ease-out;
+  --motion-enter: 200ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
+
+  // Touch Target Minimum (WCAG AA)
+  --touch-min: 44px;
+}

@@ -1,0 +1,45 @@
+<div class="ds-dropdown">
+  <ds-button
+    #triggerBtn
+    [variant]="variant()"
+    [disabled]="disabled()"
+    [iconRight]="open() ? 'expand_less' : 'expand_more'"
+    [ariaLabel]="ariaLabel()"
+    [ariaExpanded]="open()"
+    aria-haspopup="menu"
+    (clicked)="toggleMenu()"
+  >
+    {{ label() }}
+  </ds-button>
+
+  @if (open()) {
+    <div
+      class="ds-dropdown-menu"
+      [class.ds-dropdown-menu--end]="align() === 'end'"
+      role="menu"
+      [attr.aria-label]="ariaLabel() || label()"
+    >
+      @for (item of items(); track item.id; let i = $index) {
+        @if (item.dividerBefore) {
+          <div class="ds-dropdown-divider" role="separator"></div>
+        }
+        <button
+          #menuItem
+          type="button"
+          role="menuitem"
+          class="ds-dropdown-item"
+          [class.ds-dropdown-item--active]="item.id === selectedId()"
+          [class.ds-dropdown-item--danger]="item.danger"
+          [disabled]="item.disabled"
+          (click)="selectItem(item)"
+          (keydown)="onMenuKeydown($event, i)"
+        >
+          @if (item.icon; as iconName) {
+            <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ iconName }}</span>
+          }
+          <span class="ds-dropdown-item__label">{{ item.label }}</span>
+        </button>
+      }
+    </div>
+  }
+</div>

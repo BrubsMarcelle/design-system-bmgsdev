@@ -1,0 +1,14 @@
+<form
+  [class]="formClass()"
+  [attr.novalidate]="novalidate() ? '' : null"
+  (submit)="onSubmit($event)"
+  (reset)="onReset($event)"
+>
+  <div class="ds-form__fields">
+    <ng-content />
+  </div>
+
+  <div class="ds-form__actions">
+    <ng-content select="[dsFormActions]" />
+  </div>
+</form>

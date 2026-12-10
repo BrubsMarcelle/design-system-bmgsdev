@@ -1,0 +1,6 @@
+<span class="ds-spin" [class]="'ds-spin ds-spin--' + size()" aria-hidden="true"></span>
+@if (label(); as labelText) {
+  <span class="ds-spin__label">{{ labelText }}</span>
+} @else {
+  <span class="sr-only">{{ ariaLabel() }}</span>
+}

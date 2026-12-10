@@ -1,0 +1,42 @@
+<label class="ds-check-row" [class.is-disabled]="isDisabled()" [attr.for]="inputId()">
+  <input
+    class="ds-check-native"
+    type="checkbox"
+    [id]="inputId()"
+    [checked]="value()"
+    [indeterminate]="indeterminate()"
+    [disabled]="isDisabled()"
+    [required]="required()"
+    [attr.aria-checked]="indeterminate() ? 'mixed' : value()"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    (change)="onNativeChange($event)"
+    (blur)="onBlur()"
+  />
+
+  <span
+    class="ds-check-box"
+    [class.ds-check-box--checked]="value() && !indeterminate()"
+    [class.ds-check-box--indeterminate]="indeterminate()"
+    [class.ds-check-box--error]="error()"
+    aria-hidden="true"
+  >
+    @if (indeterminate()) {
+      <span class="material-symbols-outlined ds-icon--sm">remove</span>
+    } @else if (value()) {
+      <span class="material-symbols-outlined ds-icon--sm">check</span>
+    }
+  </span>
+
+  @if (label() || caption()) {
+    <span class="ds-check-text">
+      @if (label(); as labelText) {
+        <span class="ds-check-label">{{ labelText }}</span>
+      }
+      @if (caption(); as captionText) {
+        <span class="ds-check-caption">{{ captionText }}</span>
+      }
+    </span>
+  } @else {
+    <ng-content />
+  }
+</label>

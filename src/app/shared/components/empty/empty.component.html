@@ -1,0 +1,12 @@
+<div class="ds-empty" [class.ds-empty--compact]="compact()">
+  <div class="ds-empty__icon" aria-hidden="true">
+    <span class="material-symbols-outlined ds-icon--lg">{{ icon() }}</span>
+  </div>
+  <h3 class="ds-empty__title">{{ title() }}</h3>
+  @if (description(); as desc) {
+    <p class="ds-empty__desc">{{ desc }}</p>
+  }
+  <div class="ds-empty__actions">
+    <ng-content />
+  </div>
+</div>

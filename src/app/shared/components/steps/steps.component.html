@@ -1,0 +1,70 @@
+<ol
+  class="ds-steps"
+  [class.ds-steps--vertical]="orientation() === 'vertical'"
+  [attr.aria-label]="ariaLabel()"
+>
+  @for (step of resolvedSteps(); track step.id) {
+    <li
+      class="ds-step"
+      [class.ds-step--done]="step.resolvedStatus === 'completed'"
+      [class.ds-step--active]="step.resolvedStatus === 'active'"
+      [class.ds-step--error]="step.resolvedStatus === 'error'"
+      [attr.aria-current]="step.resolvedStatus === 'active' ? 'step' : null"
+    >
+      @if (clickable()) {
+        <button
+          type="button"
+          class="ds-step__trigger"
+          [disabled]="step.disabled"
+          (click)="selectStep(step.index, step.disabled)"
+        >
+          <span class="ds-step__node" aria-hidden="true">
+            @switch (step.resolvedStatus) {
+              @case ('completed') {
+                <span class="material-symbols-outlined ds-icon--sm">check</span>
+              }
+              @case ('error') {
+                !
+              }
+              @default {
+                {{ step.index + 1 }}
+              }
+            }
+          </span>
+          <span class="ds-step__text">
+            <span class="ds-step__label">{{ step.label }}</span>
+            @if (step.description; as desc) {
+              <span class="ds-step__desc">{{ desc }}</span>
+            }
+          </span>
+        </button>
+      } @else {
+        <div class="ds-step__content">
+          <span class="ds-step__node" aria-hidden="true">
+            @switch (step.resolvedStatus) {
+              @case ('completed') {
+                <span class="material-symbols-outlined ds-icon--sm">check</span>
+              }
+              @case ('error') {
+                !
+              }
+              @default {
+                {{ step.index + 1 }}
+              }
+            }
+          </span>
+          <span class="ds-step__text">
+            <span class="ds-step__label">{{ step.label }}</span>
+            @if (step.description; as desc) {
+              <span class="ds-step__desc">{{ desc }}</span>
+            }
+          </span>
+        </div>
+      }
+    </li>
+
+    @if (!$last) {
+      <li class="ds-step__connector" aria-hidden="true"></li>
+    }
+  }
+</ol>

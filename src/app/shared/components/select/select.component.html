@@ -1,0 +1,128 @@
+<div class="ds-field">
+  @if (label(); as labelText) {
+    <label class="ds-label" [attr.for]="selectId()">
+      <span>{{ labelText }}</span>
+      @if (required()) {
+        <span class="ds-required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div class="ds-select">
+    <div
+      [id]="selectId()"
+      role="combobox"
+      class="ds-input-wrap ds-select__trigger"
+      [class.ds-input-wrap--focus]="open()"
+      [class.ds-input-wrap--error]="hasError()"
+      [class.ds-input-wrap--disabled]="isDisabled()"
+      [attr.tabindex]="isDisabled() ? -1 : 0"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="listboxId()"
+      [attr.aria-disabled]="isDisabled()"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      (click)="toggleOpen()"
+      (keydown)="onTriggerKeydown($event)"
+    >
+      <div class="ds-select__value">
+        @if (multiple()) {
+          @if (selectedOptions().length > 0) {
+            <div class="ds-select__chips">
+              @for (opt of selectedOptions(); track opt.value) {
+                <span class="ds-tag ds-tag--selected">
+                  <span>{{ opt.label }}</span>
+                  <button
+                    type="button"
+                    class="ds-select__chip-remove"
+                    [disabled]="isDisabled()"
+                    [attr.aria-label]="'Remover ' + opt.label"
+                    (click)="removeChip(opt.value, $event)"
+                  >
+                    <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">close</span>
+                  </button>
+                </span>
+              }
+            </div>
+          } @else {
+            <span class="ds-select__placeholder">{{ placeholder() }}</span>
+          }
+        } @else {
+          @if (singleLabel(); as selectedText) {
+            <span class="ds-select__single">{{ selectedText }}</span>
+          } @else {
+            <span class="ds-select__placeholder">{{ placeholder() }}</span>
+          }
+        }
+      </div>
+
+      <div class="ds-select__actions">
+        @if (clearable() && selectedValues().length > 0 && !isDisabled()) {
+          <button
+            type="button"
+            class="ds-select__clear"
+            aria-label="Limpar seleção"
+            (click)="clearAll($event)"
+          >
+            <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">close</span>
+          </button>
+        }
+        <span class="material-symbols-outlined ds-icon--sm ds-select__chevron" aria-hidden="true">
+          {{ open() ? 'expand_less' : 'expand_more' }}
+        </span>
+      </div>
+    </div>
+
+    @if (open()) {
+      <div
+        class="ds-select__menu"
+        [id]="listboxId()"
+        role="listbox"
+        [attr.aria-multiselectable]="multiple() ? 'true' : null"
+      >
+        @if (searchable()) {
+          <div class="ds-select__search">
+            <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">search</span>
+            <input
+              type="search"
+              class="ds-select__search-input"
+              placeholder="Filtrar opções…"
+              [value]="searchQuery()"
+              aria-label="Filtrar opções"
+              (input)="onSearchInput($event)"
+            />
+          </div>
+        }
+
+        @for (opt of filteredOptions(); track opt.value; let i = $index) {
+          <button
+            #optionBtn
+            type="button"
+            role="option"
+            class="ds-select__option"
+            [class.ds-select__option--active]="isSelected(opt.value)"
+            [disabled]="opt.disabled"
+            [attr.aria-selected]="isSelected(opt.value)"
+            (click)="selectOption(opt)"
+            (keydown)="onOptionKeydown($event, i)"
+          >
+            @if (opt.icon; as iconName) {
+              <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ iconName }}</span>
+            }
+            <span class="ds-select__option-label">{{ opt.label }}</span>
+            @if (isSelected(opt.value)) {
+              <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">check</span>
+            }
+          </button>
+        } @empty {
+          <div class="ds-select__empty">Nenhuma opção encontrada.</div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (errorText(); as err) {
+    <span class="ds-helper ds-helper--error" role="alert">{{ err }}</span>
+  } @else if (helperText(); as hint) {
+    <span class="ds-helper">{{ hint }}</span>
+  }
+</div>

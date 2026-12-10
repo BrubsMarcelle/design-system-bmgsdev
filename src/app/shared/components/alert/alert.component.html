@@ -1,0 +1,33 @@
+@if (open()) {
+  <div
+    class="ds-alert"
+    [class]="'ds-alert ds-alert--' + variant()"
+    [attr.role]="ariaRole()"
+  >
+    <span class="material-symbols-outlined ds-alert__icon" aria-hidden="true">
+      {{ resolvedIcon() }}
+    </span>
+
+    <div class="ds-alert__body">
+      @if (title(); as titleText) {
+        <div class="ds-alert__title">{{ titleText }}</div>
+      }
+      @if (description(); as descText) {
+        <div class="ds-alert__desc">{{ descText }}</div>
+      } @else {
+        <div class="ds-alert__desc"><ng-content /></div>
+      }
+    </div>
+
+    @if (dismissible()) {
+      <button
+        type="button"
+        class="ds-alert__close"
+        aria-label="Fechar alerta"
+        (click)="dismiss()"
+      >
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">close</span>
+      </button>
+    }
+  </div>
+}

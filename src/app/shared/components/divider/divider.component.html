@@ -1,0 +1,21 @@
+@if (orientation() === 'vertical') {
+  <span
+    class="ds-divider--vertical"
+    [class.ds-divider--dashed]="variant() === 'dashed'"
+    aria-hidden="true"
+  ></span>
+} @else if (label(); as labelText) {
+  <div
+    class="ds-divider-label"
+    [class.ds-divider-label--left]="labelAlign() === 'left'"
+    [class.ds-divider-label--dashed]="variant() === 'dashed'"
+  >
+    <span class="ds-divider-label__text">{{ labelText }}</span>
+  </div>
+} @else {
+  <hr
+    class="ds-divider"
+    [class.ds-divider--dashed]="variant() === 'dashed'"
+    aria-hidden="true"
+  />
+}

@@ -1,0 +1,174 @@
+// ============================================================================
+// Atelier Angular SCSS Design System — Light & Dark Semantic Theme Tokens
+// ============================================================================
+
+:root,
+[data-theme='light'] {
+  // Surfaces
+  --ds-bg: var(--color-1);
+  --ds-surface: #fbf6ec;
+  --ds-surface-alt: var(--color-8);
+  --ds-surface-subtle: var(--color-15);
+  --ds-surface-warm: var(--color-2);
+  --ds-surface-elevated: #ffffff;
+
+  // Ink
+  --ds-ink: var(--color-4);
+  --ds-ink-secondary: var(--color-5);
+  --ds-ink-muted: #52546e;
+  --ds-ink-brand: var(--color-6);
+
+  // Borders & Dividers
+  --ds-border: rgba(43, 43, 43, 0.22);
+  --ds-border-strong: var(--color-9);
+  --ds-divider: rgba(48, 20, 58, 0.16);
+
+  // Brand & Interactive Actions
+  --ds-primary: var(--color-12);
+  --ds-primary-hover: var(--color-11);
+  --ds-on-primary: #ffffff;
+
+  --ds-secondary: var(--color-6);
+  --ds-secondary-hover: var(--color-14);
+  --ds-on-secondary: var(--color-1);
+
+  --ds-ghost-hover: rgba(6, 78, 248, 0.08);
+  --ds-focus-ring: var(--color-12);
+
+  // Semantic Status Tokens (WCAG AA Verified)
+  --ds-danger: #c81e37;
+  --ds-danger-hover: #a5162c;
+  --ds-danger-accent: var(--color-3);
+  --ds-on-danger: #ffffff;
+  --ds-danger-bg: #fdecef;
+  --ds-danger-ink: #8f1426;
+  --ds-danger-border: var(--color-3);
+
+  --ds-info-bg: var(--color-8);
+  --ds-info-ink: var(--color-6);
+  --ds-info-border: var(--color-13);
+
+  --ds-success-bg: #e3f5ec;
+  --ds-success-ink: #0f5132;
+  --ds-success-border: #1f7a4c;
+
+  --ds-warn-bg: var(--color-2);
+  --ds-warn-ink: #5c2808;
+  --ds-warn-border: #b85116;
+
+  // Disabled & Floating Depth
+  --ds-disabled-bg: rgba(113, 116, 155, 0.16);
+  --ds-disabled-ink: #646782;
+  --ds-disabled-border: rgba(113, 116, 155, 0.28);
+
+  --ds-shadow-float: 0 8px 24px rgba(48, 20, 58, 0.12), 0 1px 3px rgba(43, 43, 43, 0.08);
+  --ds-tooltip-bg: var(--color-4);
+  --ds-tooltip-ink: var(--color-1);
+  --ds-snackbar-action: var(--color-2);
+  --ds-backdrop: rgba(43, 43, 43, 0.45);
+  --ds-focus-glow: rgba(6, 78, 248, 0.18);
+  --ds-table-stripe: rgba(113, 116, 155, 0.06);
+  --ds-shadow-thumb: 0 1px 4px rgba(0, 0, 0, 0.25);
+  --ds-hue-gradient: linear-gradient(
+    90deg,
+    hsl(0 85% 55%),
+    hsl(60 85% 55%),
+    hsl(120 85% 45%),
+    hsl(180 85% 45%),
+    hsl(240 85% 55%),
+    hsl(300 85% 55%),
+    hsl(360 85% 55%)
+  );
+
+  // QR Code Scannable Surface Tokens
+  --ds-qr-bg: #ffffff;
+  --ds-qr-fg: #1a1a1a;
+  --ds-qr-badge-bg: var(--color-12);
+  --ds-qr-badge-fg: #ffffff;
+  --ds-qr-badge-border: #ffffff;
+}
+
+[data-theme='dark'] {
+  // Surfaces
+  --ds-bg: var(--color-4);
+  --ds-surface: var(--color-5);
+  --ds-surface-alt: var(--color-7);
+  --ds-surface-subtle: var(--color-14);
+  --ds-surface-warm: #4a2a24;
+  --ds-surface-elevated: #3e3f3d;
+
+  // Ink
+  --ds-ink: var(--color-1);
+  --ds-ink-secondary: var(--color-8);
+  --ds-ink-muted: var(--color-10);
+  --ds-ink-brand: var(--color-15);
+
+  // Borders & Dividers
+  --ds-border: rgba(175, 167, 195, 0.28);
+  --ds-border-strong: var(--color-10);
+  --ds-divider: rgba(226, 214, 243, 0.16);
+
+  // Brand & Interactive Actions
+  --ds-primary: var(--color-13);
+  --ds-primary-hover: var(--color-12);
+  --ds-on-primary: #ffffff;
+
+  --ds-secondary: var(--color-14);
+  --ds-secondary-hover: var(--color-6);
+  --ds-on-secondary: var(--color-15);
+
+  --ds-ghost-hover: rgba(226, 214, 243, 0.12);
+  --ds-focus-ring: var(--color-15);
+
+  // Semantic Status Tokens (WCAG AA Verified)
+  --ds-danger: var(--color-3);
+  --ds-danger-hover: #c81e37;
+  --ds-danger-accent: var(--color-3);
+  --ds-on-danger: #ffffff;
+  --ds-danger-bg: #451822;
+  --ds-danger-ink: #ffd1d7;
+  --ds-danger-border: var(--color-3);
+
+  --ds-info-bg: var(--color-14);
+  --ds-info-ink: var(--color-15);
+  --ds-info-border: #6d8eff;
+
+  --ds-success-bg: #163829;
+  --ds-success-ink: #a7f0cb;
+  --ds-success-border: #39a870;
+
+  --ds-warn-bg: #4a2c18;
+  --ds-warn-ink: var(--color-2);
+  --ds-warn-border: var(--color-2);
+
+  // Disabled & Floating Depth
+  --ds-disabled-bg: rgba(175, 167, 195, 0.12);
+  --ds-disabled-ink: #8b859e;
+  --ds-disabled-border: rgba(175, 167, 195, 0.2);
+
+  --ds-shadow-float: 0 10px 28px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.35);
+  --ds-tooltip-bg: var(--color-14);
+  --ds-tooltip-ink: var(--color-15);
+  --ds-snackbar-action: var(--color-2);
+  --ds-backdrop: rgba(10, 8, 14, 0.65);
+  --ds-focus-glow: rgba(240, 221, 255, 0.22);
+  --ds-table-stripe: rgba(175, 167, 195, 0.08);
+  --ds-shadow-thumb: 0 1px 5px rgba(0, 0, 0, 0.55);
+  --ds-hue-gradient: linear-gradient(
+    90deg,
+    hsl(0 85% 55%),
+    hsl(60 85% 55%),
+    hsl(120 85% 45%),
+    hsl(180 85% 45%),
+    hsl(240 85% 55%),
+    hsl(300 85% 55%),
+    hsl(360 85% 55%)
+  );
+
+  // QR Code Scannable Surface Tokens
+  --ds-qr-bg: #ffffff;
+  --ds-qr-fg: #1a1a1a;
+  --ds-qr-badge-bg: var(--color-12);
+  --ds-qr-badge-fg: #ffffff;
+  --ds-qr-badge-border: #ffffff;
+}

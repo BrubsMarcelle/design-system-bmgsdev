@@ -1,0 +1,75 @@
+:host {
+  display: block;
+  font-family: var(--font-sans);
+}
+
+.ds-tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.ds-tour-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--ds-backdrop);
+}
+
+.ds-tour-inline {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.ds-tour-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 340px;
+  background: var(--ds-surface-elevated);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--ds-shadow-float);
+  padding: var(--space-4);
+  color: var(--ds-ink);
+}
+
+.ds-tour-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.ds-tour-card__target {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ds-ink-brand);
+  margin-bottom: 2px;
+}
+
+.ds-tour-card__title {
+  margin: 0 0 var(--space-1);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+
+.ds-tour-card__desc {
+  margin: 0 0 var(--space-3);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ds-ink-secondary);
+}
+
+.ds-tour-card__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

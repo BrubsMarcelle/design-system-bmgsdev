@@ -1,0 +1,28 @@
+<article [class]="cardClass()">
+  <div class="ds-card__media">
+    <ng-content select="[dsCardMedia]" />
+    @if (mediaIcon(); as iconName) {
+      <span class="material-symbols-outlined ds-icon--lg" aria-hidden="true">{{ iconName }}</span>
+    }
+  </div>
+
+  <div class="ds-card__main">
+    <div class="ds-card__header">
+      <ng-content select="[dsCardHeader]" />
+      @if (title(); as titleText) {
+        <h3 class="ds-card__title">{{ titleText }}</h3>
+      }
+      @if (subtitle(); as subText) {
+        <p class="ds-card__subtitle">{{ subText }}</p>
+      }
+    </div>
+
+    <div class="ds-card__body">
+      <ng-content />
+    </div>
+
+    <div class="ds-card__footer">
+      <ng-content select="[dsCardFooter]" />
+    </div>
+  </div>
+</article>

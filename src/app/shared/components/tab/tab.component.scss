@@ -1,0 +1,76 @@
+@use 'mixins' as ds;
+
+:host {
+  display: block;
+  font-family: var(--font-sans);
+}
+
+.ds-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-bottom: 2px solid var(--ds-divider);
+  overflow-x: auto;
+}
+
+.ds-tab {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  padding: 0 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  background: transparent;
+  color: var(--ds-ink-muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--motion-fast),
+    background-color var(--motion-fast),
+    border-color var(--motion-fast);
+
+  &:hover:not(:disabled):not(.ds-tab--active) {
+    color: var(--ds-ink);
+    background: var(--ds-ghost-hover);
+  }
+
+  &:disabled {
+    color: var(--ds-disabled-ink);
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  @include ds.reduced-motion {
+    transition: none;
+  }
+}
+
+.ds-tab--active {
+  color: var(--ds-primary);
+  border-bottom-color: var(--ds-primary);
+  font-weight: 700;
+}
+
+.ds-tab__badge {
+  @include ds.tabular-nums;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: var(--ds-surface-alt);
+  color: var(--ds-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ds-tab-panel {
+  padding-top: var(--space-4);
+
+  &:empty {
+    display: none;
+  }
+}

@@ -1,0 +1,24 @@
+<ol class="ds-timeline" [attr.aria-label]="ariaLabel()">
+  @for (item of items(); track item.id) {
+    <li class="ds-timeline__item">
+      <span
+        class="ds-timeline__dot"
+        [class]="'ds-timeline__dot ds-timeline__dot--' + (item.tone ?? 'primary')"
+        [class.ds-timeline__dot--icon]="!!item.icon"
+        aria-hidden="true"
+      >
+        @if (item.icon; as iconName) {
+          <span class="material-symbols-outlined ds-timeline__icon">{{ iconName }}</span>
+        }
+      </span>
+
+      @if (item.timestamp; as ts) {
+        <div class="ds-timeline__time">{{ ts }}</div>
+      }
+      <div class="ds-timeline__title">{{ item.title }}</div>
+      @if (item.description; as desc) {
+        <div class="ds-timeline__desc">{{ desc }}</div>
+      }
+    </li>
+  }
+</ol>

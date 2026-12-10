@@ -1,0 +1,82 @@
+@use 'mixins' as ds;
+
+:host {
+  display: inline-flex;
+  font-family: var(--font-sans);
+}
+
+.ds-check-row {
+  @include ds.touch-target;
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px var(--space-1);
+  cursor: pointer;
+
+  &.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.ds-check-native {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+
+  &:focus-visible + .ds-check-box {
+    outline: 2.5px solid var(--ds-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.ds-check-box {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--motion-fast), border-color var(--motion-fast);
+
+  @include ds.reduced-motion {
+    transition: none;
+  }
+}
+
+.ds-check-box--checked,
+.ds-check-box--indeterminate {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+}
+
+.ds-check-box--error {
+  border-color: var(--ds-danger-border);
+}
+
+.ds-check-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-check-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ds-ink);
+  line-height: 1.3;
+}
+
+.ds-check-caption {
+  display: block;
+  font-size: 12px;
+  color: var(--ds-ink-muted);
+}

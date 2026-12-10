@@ -1,0 +1,26 @@
+<button
+  [type]="type()"
+  [class]="btnClass()"
+  [disabled]="isDisabled()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-expanded]="ariaExpanded()"
+  [attr.aria-pressed]="ariaPressed()"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  (click)="onClick($event)"
+>
+  @if (loading()) {
+    <ds-spin size="sm" [inline]="true" ariaLabel="Processando" />
+  } @else if (iconLeft(); as leftIcon) {
+    <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ leftIcon }}</span>
+  }
+
+  @if (!iconOnly()) {
+    <span class="ds-btn__label">
+      <ng-content />
+    </span>
+  }
+
+  @if (!loading() && iconRight(); as rightIcon) {
+    <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">{{ rightIcon }}</span>
+  }
+</button>

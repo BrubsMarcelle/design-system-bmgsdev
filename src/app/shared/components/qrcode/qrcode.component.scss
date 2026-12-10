@@ -1,0 +1,37 @@
+:host {
+  display: inline-flex;
+  font-family: var(--font-sans);
+}
+
+.ds-qr {
+  position: relative;
+  display: inline-flex;
+  padding: 12px;
+  background: var(--ds-qr-bg);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.ds-qr__matrix {
+  display: block;
+}
+
+.ds-qr__cell {
+  fill: var(--ds-qr-fg);
+}
+
+.ds-qr__badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: var(--ds-qr-badge-bg);
+  color: var(--ds-qr-badge-fg);
+  border: 2px solid var(--ds-qr-badge-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

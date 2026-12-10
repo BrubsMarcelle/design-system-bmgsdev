@@ -1,0 +1,51 @@
+@use 'mixins' as ds;
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  color: var(--ds-ink-secondary);
+}
+
+.ds-spin {
+  display: inline-block;
+  border-radius: var(--radius-full);
+  border: 2.5px solid var(--ds-surface-alt);
+  border-top-color: var(--ds-primary);
+  animation: ds-rotate 0.8s linear infinite;
+  flex-shrink: 0;
+
+  @include ds.reduced-motion {
+    animation-duration: 2.4s;
+  }
+}
+
+.ds-spin--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.ds-spin--md {
+  width: 28px;
+  height: 28px;
+  border-width: 3px;
+}
+
+.ds-spin--lg {
+  width: 42px;
+  height: 42px;
+  border-width: 4px;
+}
+
+.ds-spin__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-ink-secondary);
+}
+
+@keyframes ds-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

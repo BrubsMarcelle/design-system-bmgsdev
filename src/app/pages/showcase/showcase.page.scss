@@ -1,0 +1,232 @@
+@use 'mixins' as ds;
+
+:host {
+  display: block;
+}
+
+.vitrine-layout {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: stretch;
+}
+
+.vitrine-aside {
+  display: none;
+
+  @include ds.respond-up(lg) {
+    display: flex;
+    align-items: stretch;
+    position: sticky;
+    top: 0;
+    left: 0;
+    height: 100dvh;
+    z-index: 35;
+    flex-shrink: 0;
+  }
+}
+
+.vitrine-mobile-trigger {
+  @include ds.respond-up(lg) {
+    display: none;
+  }
+}
+
+.vitrine-main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-4);
+
+  @include ds.respond-up(md) {
+    padding: var(--space-6) var(--space-8);
+  }
+}
+
+.vitrine-content {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.vitrine-hero {
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  @include ds.respond-up(md) {
+    padding: var(--space-6);
+  }
+}
+
+.vitrine-hero__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+
+  ds-title-subtitle {
+    flex: 1;
+  }
+}
+
+.vitrine-hero__actions,
+.vitrine-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.palette-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+  gap: var(--space-2);
+}
+
+.palette-chip {
+  @include ds.tabular-nums;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--ds-surface-elevated);
+  border: 1px solid var(--ds-border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.palette-chip__swatch {
+  height: 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ds-border);
+}
+
+.palette-chip__name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ds-ink);
+}
+
+.palette-chip__hex {
+  font-size: 10px;
+  color: var(--ds-ink-muted);
+}
+
+.vitrine-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--ds-surface-elevated);
+  border: 1px solid var(--ds-border-strong);
+  box-shadow: var(--ds-shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.vitrine-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.vitrine-section__head {
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--ds-divider);
+}
+
+.vitrine-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+
+  @include ds.respond-up(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.specimen-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+}
+
+.specimen-card--wide {
+  @include ds.respond-up(lg) {
+    grid-column: 1 / -1;
+  }
+}
+
+.specimen-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.selector-chip {
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--ds-surface-alt);
+  color: var(--ds-ink-brand);
+  border: 1px solid var(--ds-border);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.specimen-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.specimen-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.specimen-row--nowrap {
+  flex-wrap: nowrap;
+}
+
+.specimen-row--bottom {
+  align-items: flex-end;
+}
+
+.specimen-row--top {
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.specimen-row--right {
+  justify-content: flex-end;
+}
+
+.cards-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+
+  @include ds.respond-up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.demo-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ds-ink-secondary);
+}

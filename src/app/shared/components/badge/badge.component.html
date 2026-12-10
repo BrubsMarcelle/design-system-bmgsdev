@@ -1,0 +1,22 @@
+@if (variant() === 'pill') {
+  @if (!hidden()) {
+    <span [class]="badgeClass()" [attr.aria-label]="ariaLabel()">
+      @if (displayValue()) {
+        {{ displayValue() }}
+      } @else {
+        <ng-content />
+      }
+    </span>
+  }
+} @else {
+  <span class="ds-badge-anchor">
+    <ng-content />
+    @if (!hidden()) {
+      <span [class]="badgeClass()" [attr.aria-label]="ariaLabel()">
+        @if (variant() === 'count') {
+          {{ displayValue() }}
+        }
+      </span>
+    }
+  </span>
+}

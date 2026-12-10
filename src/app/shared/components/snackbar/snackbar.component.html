@@ -1,0 +1,28 @@
+@if (open()) {
+  <div
+    class="ds-snackbar"
+    [class]="'ds-snackbar ds-snackbar--pos-' + position()"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="ds-snackbar__message">{{ message() }}</span>
+
+    <div class="ds-snackbar__actions">
+      @if (actionLabel(); as actionText) {
+        <button type="button" class="ds-snackbar__action" (click)="onAction()">
+          {{ actionText }}
+        </button>
+      }
+      @if (dismissible()) {
+        <button
+          type="button"
+          class="ds-snackbar__close"
+          aria-label="Dispensar"
+          (click)="dismiss()"
+        >
+          <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">close</span>
+        </button>
+      }
+    </div>
+  </div>
+}

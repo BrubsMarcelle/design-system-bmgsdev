@@ -1,0 +1,70 @@
+@use 'mixins' as ds;
+
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.ds-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ds-accordion__item {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.ds-accordion__item--disabled {
+  opacity: 0.55;
+}
+
+.ds-accordion__trigger {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  width: 100%;
+  padding: var(--space-2) 14px;
+  border: none;
+  background: transparent;
+  color: var(--ds-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast);
+
+  &:hover:not(:disabled) {
+    background: var(--ds-ghost-hover);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  @include ds.reduced-motion {
+    transition: none;
+  }
+}
+
+.ds-accordion__title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ds-accordion__panel {
+  padding: 10px 14px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ds-ink-secondary);
+  border-top: 1px solid var(--ds-divider);
+}

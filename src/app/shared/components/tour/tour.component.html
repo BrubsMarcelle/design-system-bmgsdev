@@ -1,0 +1,39 @@
+@if (open() && activeStep(); as step) {
+  <div
+    [class]="displayMode() === 'overlay' ? 'ds-tour-overlay' : 'ds-tour-inline'"
+    [attr.role]="displayMode() === 'overlay' ? 'dialog' : 'region'"
+    [attr.aria-modal]="displayMode() === 'overlay' ? 'true' : null"
+    aria-label="Tour guiado"
+  >
+    @if (displayMode() === 'overlay') {
+      <div class="ds-tour-backdrop" aria-hidden="true"></div>
+    }
+
+    <div class="ds-tour-card">
+      <div class="ds-tour-card__top">
+        <ds-badge variant="pill" [value]="counterLabel()" />
+        @if (skippable()) {
+          <ds-button variant="ghost" size="sm" (clicked)="skip()">
+            {{ skipLabel() }}
+          </ds-button>
+        }
+      </div>
+
+      @if (step.targetLabel; as target) {
+        <div class="ds-tour-card__target">{{ target }}</div>
+      }
+
+      <h3 class="ds-tour-card__title">{{ step.title }}</h3>
+      <p class="ds-tour-card__desc">{{ step.description }}</p>
+
+      <div class="ds-tour-card__footer">
+        <ds-button variant="outline" size="sm" [disabled]="isFirst()" (clicked)="prev()">
+          {{ prevLabel() }}
+        </ds-button>
+        <ds-button variant="primary" size="sm" (clicked)="next()">
+          {{ isLast() ? finishLabel() : nextLabel() }}
+        </ds-button>
+      </div>
+    </div>
+  </div>
+}

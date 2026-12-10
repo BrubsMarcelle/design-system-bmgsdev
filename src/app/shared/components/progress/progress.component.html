@@ -1,0 +1,60 @@
+@if (variant() === 'linear') {
+  <div class="ds-progress-linear" [class]="'ds-progress-linear ds-progress--' + tone()">
+    @if (label() || showLabel()) {
+      <div class="ds-progress__header">
+        <span class="ds-progress__label">{{ label() ?? ariaLabel() }}</span>
+        @if (showLabel() && !indeterminate()) {
+          <span class="ds-progress__pct">{{ percent() }}%</span>
+        }
+      </div>
+    }
+
+    <div
+      class="ds-progress-track"
+      role="progressbar"
+      [attr.aria-label]="label() ?? ariaLabel()"
+      aria-valuemin="0"
+      [attr.aria-valuemax]="max()"
+      [attr.aria-valuenow]="indeterminate() ? null : value()"
+    >
+      @if (indeterminate()) {
+        <div class="ds-progress-fill ds-progress-fill--indeterminate"></div>
+      } @else {
+        <div class="ds-progress-fill" [style.width.%]="percent()"></div>
+      }
+    </div>
+  </div>
+} @else {
+  <div
+    class="ds-progress-ring"
+    [class]="'ds-progress-ring ds-progress--' + tone()"
+    [style.width.px]="size()"
+    [style.height.px]="size()"
+    role="progressbar"
+    [attr.aria-label]="label() ?? ariaLabel()"
+    aria-valuemin="0"
+    [attr.aria-valuemax]="max()"
+    [attr.aria-valuenow]="indeterminate() ? null : value()"
+  >
+    <svg
+      class="ds-progress-ring__svg"
+      [class.ds-progress-ring__svg--spin]="indeterminate()"
+      viewBox="0 0 56 56"
+      aria-hidden="true"
+    >
+      <circle class="ds-progress-ring__track" cx="28" cy="28" [attr.r]="ringRadius" />
+      <circle
+        class="ds-progress-ring__indicator"
+        cx="28"
+        cy="28"
+        [attr.r]="ringRadius"
+        [attr.stroke-dasharray]="ringCircumference"
+        [attr.stroke-dashoffset]="indeterminate() ? ringCircumference * 0.72 : strokeDashoffset()"
+      />
+    </svg>
+
+    @if (showLabel() && !indeterminate()) {
+      <span class="ds-progress-ring__inner">{{ percent() }}%</span>
+    }
+  </div>
+}

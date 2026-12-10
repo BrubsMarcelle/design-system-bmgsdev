@@ -1,0 +1,101 @@
+@use 'mixins' as ds;
+
+:host {
+  display: block;
+  font-family: var(--font-sans);
+}
+
+.ds-toast {
+  background: var(--ds-surface-elevated);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--ds-shadow-float);
+  padding: var(--space-3) 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 380px;
+  width: 100%;
+  color: var(--ds-ink);
+}
+
+.ds-toast--pos-top-right,
+.ds-toast--pos-top-left,
+.ds-toast--pos-bottom-right,
+.ds-toast--pos-bottom-left {
+  position: fixed;
+  z-index: 95;
+}
+
+.ds-toast--pos-top-right { top: var(--space-4); right: var(--space-4); }
+.ds-toast--pos-top-left { top: var(--space-4); left: var(--space-4); }
+.ds-toast--pos-bottom-right { bottom: var(--space-4); right: var(--space-4); }
+.ds-toast--pos-bottom-left { bottom: var(--space-4); left: var(--space-4); }
+
+.ds-toast__icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--ds-primary);
+}
+
+.ds-toast--success .ds-toast__icon { color: var(--ds-success-ink); }
+.ds-toast--warning .ds-toast__icon { color: var(--ds-warn-ink); }
+.ds-toast--error .ds-toast__icon { color: var(--ds-danger-accent); }
+
+.ds-toast__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-toast__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ds-toast__desc {
+  font-size: 13px;
+  color: var(--ds-ink-secondary);
+  margin-top: 2px;
+}
+
+.ds-toast__action {
+  @include ds.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 2px 4px;
+  margin-left: -4px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ds-ink-brand);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.ds-toast__close {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  border: none;
+  background: transparent;
+  color: var(--ds-ink-muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: -6px -6px -6px 0;
+  flex-shrink: 0;
+
+  &:hover {
+    background: var(--ds-ghost-hover);
+    color: var(--ds-ink);
+  }
+}

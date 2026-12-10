@@ -1,0 +1,90 @@
+@use 'mixins' as ds;
+
+:host {
+  display: block;
+  font-family: var(--font-sans);
+}
+
+.ds-form,
+.ds-form__fields {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-form--gap-sm {
+  gap: var(--space-2);
+  .ds-form__fields { gap: var(--space-2); }
+}
+
+.ds-form--gap-md {
+  gap: var(--space-4);
+  .ds-form__fields { gap: var(--space-3); }
+}
+
+.ds-form--gap-lg {
+  gap: var(--space-6);
+  .ds-form__fields { gap: var(--space-5); }
+}
+
+.ds-form--inline .ds-form__fields {
+  @include ds.respond-up(md) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+}
+
+.ds-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ds-field--inline {
+  @include ds.respond-up(sm) {
+    display: grid;
+    grid-template-columns: minmax(110px, auto) 1fr;
+    align-items: center;
+    gap: 5px var(--space-3);
+
+    .ds-helper {
+      grid-column: 2;
+    }
+  }
+}
+
+.ds-field__control {
+  min-width: 0;
+}
+
+.ds-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.ds-required {
+  color: var(--ds-danger-accent);
+  margin-left: 2px;
+}
+
+.ds-helper {
+  font-size: 12px;
+  color: var(--ds-ink-muted);
+}
+
+.ds-helper--error {
+  color: var(--ds-danger-ink);
+  font-weight: 600;
+}

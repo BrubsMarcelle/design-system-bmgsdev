@@ -1,0 +1,211 @@
+@use 'mixins' as ds;
+
+:host {
+  display: block;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ds-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.ds-required {
+  color: var(--ds-danger-accent);
+  margin-left: 2px;
+}
+
+.ds-select {
+  position: relative;
+}
+
+.ds-input-wrap {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px var(--space-3);
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--ds-ink);
+  cursor: pointer;
+}
+
+.ds-input-wrap--focus {
+  border-color: var(--ds-primary);
+  box-shadow: 0 0 0 3px var(--ds-focus-glow);
+}
+
+.ds-input-wrap--error {
+  border-color: var(--ds-danger-border);
+}
+
+.ds-input-wrap--disabled {
+  background: var(--ds-disabled-bg);
+  color: var(--ds-disabled-ink);
+  border-color: var(--ds-disabled-border);
+  cursor: not-allowed;
+}
+
+.ds-select__value {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-select__single {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ds-select__placeholder {
+  font-size: 14px;
+  color: var(--ds-ink-muted);
+}
+
+.ds-select__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 26px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ds-tag--selected {
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+}
+
+.ds-select__chip-remove,
+.ds-select__clear {
+  @include ds.focus-ring;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+}
+
+.ds-select__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--ds-ink-muted);
+  flex-shrink: 0;
+}
+
+.ds-select__menu {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  right: 0;
+  z-index: 60;
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--ds-surface-elevated);
+  border: 1px solid var(--ds-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--ds-shadow-float);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ds-select__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px var(--space-2);
+  margin-bottom: var(--space-1);
+  border-bottom: 1px solid var(--ds-divider);
+  color: var(--ds-ink-muted);
+}
+
+.ds-select__search-input {
+  border: none;
+  background: transparent;
+  color: var(--ds-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  width: 100%;
+  outline: none;
+}
+
+.ds-select__option {
+  @include ds.touch-target;
+  @include ds.focus-ring;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ds-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--ds-ghost-hover);
+  }
+
+  &:disabled {
+    color: var(--ds-disabled-ink);
+    cursor: not-allowed;
+  }
+}
+
+.ds-select__option--active {
+  background: var(--ds-surface-alt);
+  color: var(--ds-ink-brand);
+  font-weight: 700;
+}
+
+.ds-select__option-label {
+  flex: 1;
+}
+
+.ds-select__empty {
+  padding: var(--space-3);
+  font-size: 13px;
+  color: var(--ds-ink-muted);
+  text-align: center;
+}
+
+.ds-helper {
+  font-size: 12px;
+  color: var(--ds-ink-muted);
+}
+
+.ds-helper--error {
+  color: var(--ds-danger-ink);
+  font-weight: 600;
+}

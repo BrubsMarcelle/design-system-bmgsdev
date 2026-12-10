@@ -1,0 +1,27 @@
+<div [class]="frameClass()">
+  @if (src(); as imageSrc) {
+    <img
+      class="ds-image-frame__img"
+      [class.ds-image-frame__img--visible]="loadState() === 'loaded'"
+      [class.ds-image-frame__img--contain]="fit() === 'contain'"
+      [src]="imageSrc"
+      [alt]="alt()"
+      [loading]="loading()"
+      (load)="onLoad()"
+      (error)="onError()"
+    />
+  }
+
+  @if (loadState() !== 'loaded') {
+    <div class="ds-image-frame__placeholder" aria-hidden="true">
+      <span class="material-symbols-outlined ds-icon--md">
+        {{ loadState() === 'error' ? 'broken_image' : placeholderIcon() }}
+      </span>
+      @if (loadState() === 'error') {
+        <span class="ds-image-frame__caption">Erro</span>
+      } @else if (placeholderLabel(); as labelText) {
+        <span class="ds-image-frame__caption">{{ labelText }}</span>
+      }
+    </div>
+  }
+</div>
