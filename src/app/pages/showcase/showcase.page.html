@@ -102,7 +102,7 @@
 
         <div class="vitrine-grid">
           @if (isCardVisible('group-1', '01 title subtitle ds-title-subtitle tipografia titulo subtitulo kicker')) {
-            <article class="specimen-card">
+            <article id="comp-title-subtitle" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-title-subtitle'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="01 • Tipografia" title="Title & Subtitle" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-title-subtitle&gt;</code>
@@ -127,7 +127,7 @@
           }
 
           @if (isCardVisible('group-1', '02 divider ds-divider separador linha divisor')) {
-            <article class="specimen-card">
+            <article id="comp-divider" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-divider'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="02 • Estrutura" title="Divider" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-divider&gt;</code>
@@ -150,7 +150,7 @@
           }
 
           @if (isCardVisible('group-1', '03 badge ds-badge contador pill dot status')) {
-            <article class="specimen-card">
+            <article id="comp-badge" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-badge'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="03 • Indicador" title="Badge" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-badge&gt;</code>
@@ -175,7 +175,7 @@
           }
 
           @if (isCardVisible('group-1', '04 tags ds-tags chip etiqueta removivel selecionavel')) {
-            <article class="specimen-card">
+            <article id="comp-tags" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-tags'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="04 • Taxonomia" title="Tags" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-tags&gt;</code>
@@ -199,7 +199,7 @@
           }
 
           @if (isCardVisible('group-1', '05 skeleton ds-skeleton shimmer loading placeholder')) {
-            <article class="specimen-card">
+            <article id="comp-skeleton" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-skeleton'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="05 • Loading" title="Skeleton" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-skeleton&gt;</code>
@@ -216,7 +216,7 @@
           }
 
           @if (isCardVisible('group-1', '06 spin ds-spin spinner carregando loading')) {
-            <article class="specimen-card">
+            <article id="comp-spin" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-spin'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="06 • Progresso" title="Spin" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-spin&gt;</code>
@@ -231,7 +231,7 @@
           }
 
           @if (isCardVisible('group-1', '07 image ds-image imagem foto aspect ratio')) {
-            <article class="specimen-card">
+            <article id="comp-image" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-image'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="07 • Mídia" title="Image" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-image&gt;</code>
@@ -247,7 +247,7 @@
           }
 
           @if (isCardVisible('group-1', '08 qrcode ds-qrcode qr code matriz svg')) {
-            <article class="specimen-card">
+            <article id="comp-qrcode" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-qrcode'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="08 • Código" title="QRCode" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-qrcode&gt;</code>
@@ -280,7 +280,7 @@
 
         <div class="vitrine-grid">
           @if (isCardVisible('group-2', '09 button ds-button botao acao primary secondary outline ghost danger')) {
-            <article class="specimen-card specimen-card--wide">
+            <article id="comp-button" class="specimen-card specimen-card--wide" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-button'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="09 • Ação" title="Button" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-button&gt;</code>
@@ -308,7 +308,7 @@
           }
 
           @if (isCardVisible('group-2', '10 sidebar ds-sidebar menu lateral rail drawer navegacao')) {
-            <article class="specimen-card specimen-card--wide">
+            <article id="comp-sidebar" class="specimen-card specimen-card--wide" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-sidebar'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="10 • Layout" title="Sidebar (Expanded, Rail & Drawer)" variant="section" [headingLevel]="3" />
                 <div class="specimen-row">
@@ -352,7 +352,7 @@
           }
 
           @if (isCardVisible('group-2', '11 breadcrumb ds-breadcrumb trilha navegacao caminho')) {
-            <article class="specimen-card">
+            <article id="comp-breadcrumb" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-breadcrumb'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="11 • Trilha" title="Breadcrumb" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-breadcrumb&gt;</code>
@@ -366,7 +366,7 @@
           }
 
           @if (isCardVisible('group-2', '12 pagination ds-pagination paginacao pagina')) {
-            <article class="specimen-card">
+            <article id="comp-pagination" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-pagination'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="12 • Listagem" title="Pagination" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-pagination&gt;</code>
@@ -380,7 +380,7 @@
           }
 
           @if (isCardVisible('group-2', '13 tab ds-tab abas tabs tablist')) {
-            <article class="specimen-card">
+            <article id="comp-tab" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-tab'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="13 • Alternância" title="Tab" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-tab&gt;</code>
@@ -395,7 +395,7 @@
           }
 
           @if (isCardVisible('group-2', '14 steps ds-steps etapas passo stepper')) {
-            <article class="specimen-card">
+            <article id="comp-steps" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-steps'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="14 • Fluxo" title="Steps" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-steps&gt;</code>
@@ -406,7 +406,7 @@
           }
 
           @if (isCardVisible('group-2', '15 dropdown ds-dropdown menu flutuante opcoes')) {
-            <article class="specimen-card">
+            <article id="comp-dropdown" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-dropdown'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="15 • Menu" title="Dropdown" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-dropdown&gt;</code>
@@ -439,7 +439,7 @@
 
         <div class="vitrine-grid">
           @if (isCardVisible('group-3', '16 form ds-form ds-form-field formulario campo validacao')) {
-            <article class="specimen-card">
+            <article id="comp-form" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-form'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="16 • Container" title="Form & ReactiveForms" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-form&gt;</code>
@@ -476,7 +476,7 @@
           }
 
           @if (isCardVisible('group-3', '17 input ds-input campo texto busca clearable')) {
-            <article class="specimen-card">
+            <article id="comp-input" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-input'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="17 • Entrada" title="Input" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-input&gt;</code>
@@ -491,7 +491,7 @@
           }
 
           @if (isCardVisible('group-3', '18 text-area ds-text-area textarea texto multilinha contador')) {
-            <article class="specimen-card">
+            <article id="comp-text-area" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-text-area'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="18 • Multilinha" title="Text Area" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-text-area&gt;</code>
@@ -507,7 +507,7 @@
           }
 
           @if (isCardVisible('group-3', '19 checkbox ds-checkbox caixa selecao indeterminate')) {
-            <article class="specimen-card">
+            <article id="comp-checkbox" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-checkbox'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="19 • Booleano" title="Checkbox" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-checkbox&gt;</code>
@@ -523,7 +523,7 @@
           }
 
           @if (isCardVisible('group-3', '20 radio-button ds-radio-button radio grupo opcao unica')) {
-            <article class="specimen-card">
+            <article id="comp-radio-button" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-radio-button'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="20 • Escolha Única" title="Radio Button" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-radio-button&gt;</code>
@@ -534,7 +534,7 @@
           }
 
           @if (isCardVisible('group-3', '21 switch ds-switch toggle alternador booleano')) {
-            <article class="specimen-card">
+            <article id="comp-switch" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-switch'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="21 • Toggle" title="Switch" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-switch&gt;</code>
@@ -549,7 +549,7 @@
           }
 
           @if (isCardVisible('group-3', '22 select ds-select combobox multi-select tags')) {
-            <article class="specimen-card">
+            <article id="comp-select" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-select'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="22 • Combobox" title="Select (Single & Multi)" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-select&gt;</code>
@@ -575,7 +575,7 @@
           }
 
           @if (isCardVisible('group-3', '23 slider ds-slider barra intervalo range')) {
-            <article class="specimen-card">
+            <article id="comp-slider" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-slider'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="23 • Escala" title="Slider" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-slider&gt;</code>
@@ -589,7 +589,7 @@
           }
 
           @if (isCardVisible('group-3', '24 rate ds-rate estrelas avaliacao rating')) {
-            <article class="specimen-card">
+            <article id="comp-rate" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-rate'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="24 • Classificação" title="Rate" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-rate&gt;</code>
@@ -600,7 +600,7 @@
           }
 
           @if (isCardVisible('group-3', '25 date-picker ds-date-picker calendario data range')) {
-            <article class="specimen-card specimen-card--wide">
+            <article id="comp-date-picker" class="specimen-card specimen-card--wide" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-date-picker'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="25 • Calendário" title="Date Picker (Single & Range)" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-date-picker&gt;</code>
@@ -614,7 +614,7 @@
           }
 
           @if (isCardVisible('group-3', '26 color-picker ds-color-picker cor paleta hex matiz')) {
-            <article class="specimen-card">
+            <article id="comp-color-picker" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-color-picker'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="26 • Cor" title="Color Picker" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-color-picker&gt;</code>
@@ -625,7 +625,7 @@
           }
 
           @if (isCardVisible('group-3', '27 upload ds-upload arquivo dropzone drag drop')) {
-            <article class="specimen-card">
+            <article id="comp-upload" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-upload'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="27 • Arquivos" title="Upload" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-upload&gt;</code>
@@ -655,7 +655,7 @@
 
         <div class="vitrine-grid">
           @if (isCardVisible('group-4', '28 cards ds-cards cartao card container media')) {
-            <article class="specimen-card specimen-card--wide">
+            <article id="comp-cards" class="specimen-card specimen-card--wide" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-cards'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="28 • Superfície" title="Cards" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-cards&gt;</code>
@@ -677,7 +677,7 @@
           }
 
           @if (isCardVisible('group-4', '29 accordion ds-accordion sanfona expansivel painel')) {
-            <article class="specimen-card">
+            <article id="comp-accordion" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-accordion'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="29 • Revelação" title="Accordion" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-accordion&gt;</code>
@@ -688,7 +688,7 @@
           }
 
           @if (isCardVisible('group-4', '30 table ds-table tabela ordenavel selecionavel dados')) {
-            <article class="specimen-card">
+            <article id="comp-table" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-table'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="30 • Grade Tabular" title="Table" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-table&gt;</code>
@@ -705,7 +705,7 @@
           }
 
           @if (isCardVisible('group-4', '31 timeline ds-timeline linha do tempo cronologico')) {
-            <article class="specimen-card">
+            <article id="comp-timeline" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-timeline'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="31 • Cronologia" title="Timeline" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-timeline&gt;</code>
@@ -716,7 +716,7 @@
           }
 
           @if (isCardVisible('group-4', '32 empty ds-empty estado vazio placeholder')) {
-            <article class="specimen-card">
+            <article id="comp-empty" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-empty'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="32 • Placeholder" title="Empty" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-empty&gt;</code>
@@ -734,7 +734,7 @@
           }
 
           @if (isCardVisible('group-4', '33 result ds-result resultado feedback sucesso erro')) {
-            <article class="specimen-card">
+            <article id="comp-result" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-result'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="33 • Status" title="Result" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-result&gt;</code>
@@ -752,7 +752,7 @@
           }
 
           @if (isCardVisible('group-4', '34 progress ds-progress progresso barra anel circular')) {
-            <article class="specimen-card">
+            <article id="comp-progress" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-progress'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="34 • Métrica" title="Progress (Linear & Circular)" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-progress&gt;</code>
@@ -796,7 +796,7 @@
 
         <div class="vitrine-grid">
           @if (isCardVisible('group-5', '35 alert ds-alert alerta banner aviso erro')) {
-            <article class="specimen-card">
+            <article id="comp-alert" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-alert'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="35 • Banner" title="Alert" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-alert&gt;</code>
@@ -812,7 +812,7 @@
           }
 
           @if (isCardVisible('group-5', '36 notification-alert ds-notification-alert toast notificacao flutuante')) {
-            <article class="specimen-card">
+            <article id="comp-notification-alert" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-notification-alert'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="36 • Toast" title="Notification Alert" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-notification-alert&gt;</code>
@@ -835,7 +835,7 @@
           }
 
           @if (isCardVisible('group-5', '37 snackbar ds-snackbar barra inferior mensagem')) {
-            <article class="specimen-card">
+            <article id="comp-snackbar" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-snackbar'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="37 • Mensagem Rápida" title="Snackbar" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-snackbar&gt;</code>
@@ -856,7 +856,7 @@
           }
 
           @if (isCardVisible('group-5', '38 modal ds-modal dialogo janela overlay focus trap')) {
-            <article class="specimen-card">
+            <article id="comp-modal" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-modal'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="38 • Diálogo" title="Modal" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-modal&gt;</code>
@@ -874,7 +874,7 @@
           }
 
           @if (isCardVisible('group-5', '39 popover ds-popover balao contextual seta')) {
-            <article class="specimen-card">
+            <article id="comp-popover" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-popover'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="39 • Contextual" title="Popover" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-popover&gt;</code>
@@ -899,7 +899,7 @@
           }
 
           @if (isCardVisible('group-5', '40 tour ds-tour onboarding guia etapas spotlight')) {
-            <article class="specimen-card">
+            <article id="comp-tour" class="specimen-card" [class.specimen-card--highlighted]="highlightedCompId() === 'comp-tour'">
               <div class="specimen-card__top">
                 <ds-title-subtitle kicker="40 • Onboarding" title="Tour" variant="section" [headingLevel]="3" />
                 <code class="selector-chip">&lt;ds-tour&gt;</code>

@@ -27,13 +27,15 @@
         (mousemove)="onStarPointerMove(star.index, $event)"
         (click)="onStarClick(star.index, $event)"
       >
-        <span
-          class="material-symbols-outlined ds-rate__star"
-          [class.ds-rate__star--active]="star.fill !== 'empty'"
-          [class.ds-rate__star--filled]="star.fill === 'full'"
-          aria-hidden="true"
-        >
-          {{ star.fill === 'half' ? 'star_half' : 'star' }}
+        <span class="ds-rate__glyph" aria-hidden="true">
+          <span class="material-symbols-outlined ds-rate__star ds-rate__star--base">star</span>
+          @if (star.fill === 'full') {
+            <span class="material-symbols-outlined ds-rate__star ds-rate__star--overlay">star</span>
+          } @else if (star.fill === 'half') {
+            <span class="ds-rate__half-clip">
+              <span class="material-symbols-outlined ds-rate__star ds-rate__star--overlay">star</span>
+            </span>
+          }
         </span>
       </button>
     }

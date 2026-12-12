@@ -9,8 +9,10 @@
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  border-bottom: 2px solid var(--ds-divider);
+  box-shadow: inset 0 -2px 0 var(--ds-divider);
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
 }
 
 .ds-tab {
@@ -19,9 +21,9 @@
   padding: 0 14px;
   border: none;
   border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   background: transparent;
-  color: var(--ds-ink-muted);
+  color: var(--ds-ink-secondary);
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
@@ -42,7 +44,7 @@
 
   &:disabled {
     color: var(--ds-disabled-ink);
-    opacity: 0.55;
+    background: var(--ds-disabled-bg);
     cursor: not-allowed;
   }
 
@@ -52,8 +54,8 @@
 }
 
 .ds-tab--active {
-  color: var(--ds-primary);
-  border-bottom-color: var(--ds-primary);
+  color: var(--ds-tab-active-ink);
+  border-bottom-color: var(--ds-tab-active-ink);
   font-weight: 700;
 }
 

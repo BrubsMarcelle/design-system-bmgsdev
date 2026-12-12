@@ -166,17 +166,28 @@ export class DsSidebarComponent {
     if (item.disabled) {
       return;
     }
-    if (item.children && item.children.length > 0 && this.effectiveMode() !== 'rail') {
-      this.expandedSubmenuIds.update((prev) => {
-        const next = new Set(prev);
-        if (next.has(item.id)) {
-          next.delete(item.id);
-        } else {
+    if (item.children && item.children.length > 0) {
+      if (this.effectiveMode() === 'rail' && this.mode() !== 'rail') {
+        this.collapsed.set(false);
+        this.expandedSubmenuIds.update((prev) => {
+          const next = new Set(prev);
           next.add(item.id);
-        }
-        return next;
-      });
-      return;
+          return next;
+        });
+        return;
+      }
+      if (this.effectiveMode() !== 'rail') {
+        this.expandedSubmenuIds.update((prev) => {
+          const next = new Set(prev);
+          if (next.has(item.id)) {
+            next.delete(item.id);
+          } else {
+            next.add(item.id);
+          }
+          return next;
+        });
+        return;
+      }
     }
     this.activeItemId.set(item.id);
     this.itemSelected.emit(item);

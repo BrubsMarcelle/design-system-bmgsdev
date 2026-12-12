@@ -13,6 +13,7 @@
   display: flex;
   height: 100%;
 
+  .ds-sidebar-shell,
   .ds-sidebar-rail-wrap {
     height: 100%;
     align-items: stretch;
@@ -26,6 +27,55 @@
 
   .ds-sidebar__body {
     overflow-y: auto;
+  }
+}
+
+.ds-sidebar-shell {
+  position: relative;
+  display: inline-flex;
+}
+
+.ds-sidebar__edge-toggle {
+  @include ds.focus-ring;
+  position: absolute;
+  top: 20px;
+  right: 0;
+  transform: translateX(50%);
+  z-index: 45;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--ds-border-strong);
+  background: var(--ds-surface-elevated);
+  color: var(--ds-ink);
+  box-shadow: var(--ds-shadow-float);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast),
+    border-color var(--motion-fast);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    @include ds.touch-target;
+  }
+
+  &:hover {
+    background: var(--ds-primary);
+    color: var(--ds-on-primary);
+    border-color: var(--ds-primary);
+  }
+
+  @include ds.reduced-motion {
+    transition: none;
   }
 }
 

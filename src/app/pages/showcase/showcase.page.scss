@@ -23,6 +23,7 @@
     height: 100dvh;
     z-index: 35;
     flex-shrink: 0;
+    overflow: visible;
   }
 }
 
@@ -152,13 +153,26 @@
 }
 
 .specimen-card {
+  scroll-margin-top: 150px;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-5);
   border-radius: var(--radius-lg);
   background: var(--ds-surface);
-  border: 1px solid var(--ds-border);
+  border: 1.5px solid var(--ds-border);
+  transition:
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast);
+
+  @include ds.reduced-motion {
+    transition: none;
+  }
+}
+
+.specimen-card--highlighted {
+  border-color: var(--ds-primary);
+  box-shadow: 0 0 0 3px var(--ds-focus-glow);
 }
 
 .specimen-card--wide {

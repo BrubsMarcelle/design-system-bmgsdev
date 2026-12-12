@@ -128,6 +128,8 @@ export class ShowcasePageComponent {
   protected readonly navSidebarCollapsed = signal<boolean>(false);
   protected readonly mobileNavOpen = signal<boolean>(false);
   protected readonly activeNavId = signal<string | null>('all');
+  protected readonly highlightedCompId = signal<string | null>(null);
+  private highlightTimer: ReturnType<typeof setTimeout> | null = null;
 
   protected readonly paletteSwatches: readonly PaletteSwatch[] = [
     { token: 'color-1', cssVar: 'var(--color-1)', hex: '#f2e3c6' },
@@ -166,13 +168,88 @@ export class ShowcasePageComponent {
     },
     {
       id: 'groups',
-      title: 'Grupos do Sistema',
+      title: 'Sessões do Sistema',
       items: [
-        { id: 'group-1', label: 'Fundação & Tipografia', icon: 'foundation', count: 8 },
-        { id: 'group-2', label: 'Ações & Navegação', icon: 'explore', count: 7 },
-        { id: 'group-3', label: 'Formulários & Controles', icon: 'edit_note', count: 12 },
-        { id: 'group-4', label: 'Dados & Containers', icon: 'view_quilt', count: 7 },
-        { id: 'group-5', label: 'Feedback & Overlays', icon: 'notifications_active', count: 6 },
+        {
+          id: 'group-1',
+          label: 'Fundação & Tipografia',
+          icon: 'foundation',
+          count: 8,
+          children: [
+            { id: 'comp-title-subtitle', label: 'Title & Subtitle' },
+            { id: 'comp-divider', label: 'Divider' },
+            { id: 'comp-badge', label: 'Badge' },
+            { id: 'comp-tags', label: 'Tags' },
+            { id: 'comp-skeleton', label: 'Skeleton' },
+            { id: 'comp-spin', label: 'Spin' },
+            { id: 'comp-image', label: 'Image' },
+            { id: 'comp-qrcode', label: 'QRCode' },
+          ],
+        },
+        {
+          id: 'group-2',
+          label: 'Ações & Navegação',
+          icon: 'explore',
+          count: 7,
+          children: [
+            { id: 'comp-button', label: 'Button' },
+            { id: 'comp-sidebar', label: 'Sidebar' },
+            { id: 'comp-breadcrumb', label: 'Breadcrumb' },
+            { id: 'comp-pagination', label: 'Pagination' },
+            { id: 'comp-tab', label: 'Tab' },
+            { id: 'comp-steps', label: 'Steps' },
+            { id: 'comp-dropdown', label: 'Dropdown' },
+          ],
+        },
+        {
+          id: 'group-3',
+          label: 'Formulários & Controles',
+          icon: 'edit_note',
+          count: 12,
+          children: [
+            { id: 'comp-form', label: 'Form' },
+            { id: 'comp-input', label: 'Input' },
+            { id: 'comp-text-area', label: 'Text Area' },
+            { id: 'comp-checkbox', label: 'Checkbox' },
+            { id: 'comp-radio-button', label: 'Radio Button' },
+            { id: 'comp-switch', label: 'Switch' },
+            { id: 'comp-select', label: 'Select' },
+            { id: 'comp-slider', label: 'Slider' },
+            { id: 'comp-rate', label: 'Rate' },
+            { id: 'comp-date-picker', label: 'Date Picker' },
+            { id: 'comp-color-picker', label: 'Color Picker' },
+            { id: 'comp-upload', label: 'Upload' },
+          ],
+        },
+        {
+          id: 'group-4',
+          label: 'Dados & Containers',
+          icon: 'view_quilt',
+          count: 7,
+          children: [
+            { id: 'comp-cards', label: 'Cards' },
+            { id: 'comp-accordion', label: 'Accordion' },
+            { id: 'comp-table', label: 'Table' },
+            { id: 'comp-timeline', label: 'Timeline' },
+            { id: 'comp-empty', label: 'Empty' },
+            { id: 'comp-result', label: 'Result' },
+            { id: 'comp-progress', label: 'Progress' },
+          ],
+        },
+        {
+          id: 'group-5',
+          label: 'Feedback & Overlays',
+          icon: 'notifications_active',
+          count: 6,
+          children: [
+            { id: 'comp-alert', label: 'Alert' },
+            { id: 'comp-notification-alert', label: 'Notification Alert' },
+            { id: 'comp-snackbar', label: 'Snackbar' },
+            { id: 'comp-modal', label: 'Modal' },
+            { id: 'comp-popover', label: 'Popover' },
+            { id: 'comp-tour', label: 'Tour' },
+          ],
+        },
       ],
     },
   ];
@@ -451,8 +528,38 @@ export class ShowcasePageComponent {
   }
 
   protected onNavSelect(item: DsSidebarItem | DsSidebarSubItem): void {
-    this.activeCategory.set(item.id);
     this.activeNavId.set(item.id);
+
+    if (item.id === 'all') {
+      this.activeCategory.set('all');
+      this.highlightedCompId.set(null);
+      this.document.defaultView?.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (item.id.startsWith('comp-')) {
+      if (this.searchQuery().trim()) {
+        this.searchQuery.set('');
+      }
+      if (this.activeCategory() !== 'all') {
+        this.activeCategory.set('all');
+      }
+      this.highlightedCompId.set(item.id);
+      if (this.highlightTimer) {
+        clearTimeout(this.highlightTimer);
+      }
+      this.highlightTimer = setTimeout(() => {
+        this.highlightedCompId.set(null);
+      }, 2500);
+
+      setTimeout(() => {
+        const targetEl = this.document.getElementById(item.id);
+        targetEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 20);
+      return;
+    }
+
+    this.activeCategory.set(item.id);
     this.document.defaultView?.scrollTo({ top: 0, behavior: 'smooth' });
   }
 

@@ -41,27 +41,53 @@
   background: transparent;
   cursor: pointer;
 
+  &:hover:not(:disabled) .ds-rate__glyph {
+    transform: scale(1.1);
+  }
+
   &:disabled {
     cursor: not-allowed;
   }
 }
 
-.ds-rate__star {
-  font-size: 24px;
-  color: var(--ds-border-strong);
-  transition: color var(--motion-fast), transform var(--motion-fast);
+.ds-rate__glyph {
+  position: relative;
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--motion-fast);
 
   @include ds.reduced-motion {
     transition: none;
   }
 }
 
-.ds-rate__star--active {
-  color: var(--ds-primary);
+.ds-rate__star {
+  font-size: 26px;
+  line-height: 1;
+  font-variation-settings: 'FILL' 1;
 }
 
-.ds-rate__star--filled {
-  font-variation-settings: 'FILL' 1;
+.ds-rate__star--base {
+  color: var(--ds-rate-inactive);
+}
+
+.ds-rate__star--overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ds-rate-active);
+}
+
+.ds-rate__half-clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
 }
 
 .ds-rate__value {

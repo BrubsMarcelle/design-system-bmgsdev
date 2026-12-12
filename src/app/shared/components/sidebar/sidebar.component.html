@@ -5,17 +5,6 @@
         <span class="material-symbols-outlined ds-icon--sm">{{ brandIcon() }}</span>
       </span>
 
-      @if (collapsible() && mode() !== 'rail') {
-        <button
-          type="button"
-          class="ds-sidebar__icon-btn"
-          aria-label="Expandir barra lateral"
-          (click)="toggleCollapse()"
-        >
-          <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">dock_to_left</span>
-        </button>
-      }
-
       <nav class="ds-sidebar__nav ds-sidebar__nav--rail" [attr.aria-label]="ariaLabel()">
         @for (item of railItems(); track item.id) {
           <div class="ds-sidebar__rail-entry">
@@ -49,6 +38,18 @@
         </span>
       }
     </aside>
+
+    @if (collapsible() && mode() !== 'rail') {
+      <button
+        type="button"
+        class="ds-sidebar__edge-toggle"
+        aria-label="Abrir barra lateral"
+        aria-expanded="false"
+        (click)="toggleCollapse()"
+      >
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">chevron_right</span>
+      </button>
+    }
   </div>
 } @else if (effectiveMode() === 'drawer') {
   @if (drawerOpen()) {
@@ -153,31 +154,21 @@
     </div>
   }
 } @else {
-  <aside class="ds-sidebar" [attr.aria-label]="ariaLabel()">
-    <div class="ds-sidebar__header">
-      <div class="ds-sidebar__brand">
-        <span class="ds-sidebar__logo" aria-hidden="true">
-          <span class="material-symbols-outlined ds-icon--sm">{{ brandIcon() }}</span>
-        </span>
-        <div class="ds-sidebar__brand-text">
-          <div class="ds-sidebar__brand-name">{{ brandName() }}</div>
-          @if (brandSubtitle(); as sub) {
-            <div class="ds-sidebar__brand-sub">{{ sub }}</div>
-          }
+  <div class="ds-sidebar-shell">
+    <aside class="ds-sidebar" [attr.aria-label]="ariaLabel()">
+      <div class="ds-sidebar__header">
+        <div class="ds-sidebar__brand">
+          <span class="ds-sidebar__logo" aria-hidden="true">
+            <span class="material-symbols-outlined ds-icon--sm">{{ brandIcon() }}</span>
+          </span>
+          <div class="ds-sidebar__brand-text">
+            <div class="ds-sidebar__brand-name">{{ brandName() }}</div>
+            @if (brandSubtitle(); as sub) {
+              <div class="ds-sidebar__brand-sub">{{ sub }}</div>
+            }
+          </div>
         </div>
       </div>
-
-      @if (collapsible()) {
-        <button
-          type="button"
-          class="ds-sidebar__icon-btn"
-          aria-label="Recolher barra lateral"
-          (click)="toggleCollapse()"
-        >
-          <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">dock_to_right</span>
-        </button>
-      }
-    </div>
 
     @if (searchable()) {
       <div class="ds-sidebar__search">
@@ -261,5 +252,18 @@
         </div>
       </div>
     }
-  </aside>
+    </aside>
+
+    @if (collapsible()) {
+      <button
+        type="button"
+        class="ds-sidebar__edge-toggle"
+        aria-label="Fechar barra lateral"
+        aria-expanded="true"
+        (click)="toggleCollapse()"
+      >
+        <span class="material-symbols-outlined ds-icon--sm" aria-hidden="true">chevron_left</span>
+      </button>
+    }
+  </div>
 }
